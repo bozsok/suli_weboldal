@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Alap stílusok & Reset (base.css)
+   Nagykőrösi Petőfi Sándor Általános Iskola
+   ========================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: var(--font-size-body-md);
+    font-weight: var(--font-weight-body-md);
+    line-height: var(--line-height-body-md);
+    color: var(--color-on-background);
+    background-color: var(--color-background);
+    background-image: 
+        var(--bg-paper-texture),
+        var(--bg-dot-pattern);
+    background-size: auto, 32px 32px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Tipográfiai alapelemek */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-main);
+    color: var(--color-on-surface);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: var(--font-size-headline-xl);
+    letter-spacing: var(--letter-spacing-headline-xl);
+}
+
+h2 {
+    font-size: var(--font-size-headline-lg);
+}
+
+h3 {
+    font-size: var(--font-size-headline-md);
+}
+
+p {
+    margin-bottom: var(--space-sm);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+img, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    border: none;
+    outline: none;
+    background: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Akadálymentes fókusz állapot */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* Görgetősáv elrejtése szükség esetén */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+

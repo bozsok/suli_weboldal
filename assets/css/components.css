@@ -1,0 +1,763 @@
+/* ==========================================================================
+   Komponensek & Interaktív Elemek (components.css)
+   Nagykőrösi Petőfi Sándor Általános Iskola
+   A forrásfájl (Source/főoldal/code.html) PONTOS stílusainak és kerekítéseinek megfelelő átültetése
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Gombok (.btn-tactile & változatok)
+   ========================================================================== */
+.btn-tactile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: 16px 32px; /* px-8 py-4 */
+    border-radius: var(--radius-full); /* rounded-full */
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-label-md);
+    box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.1s ease-in-out;
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+}
+
+.btn-tactile:hover {
+    transform: translateY(-2px);
+}
+
+.btn-tactile:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn-tactile .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* Gomb Színváltozatok */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+}
+
+.btn-tertiary {
+    background-color: var(--color-tertiary);
+    color: var(--color-on-tertiary);
+}
+
+.btn-container {
+    background-color: var(--color-primary-container);
+    color: var(--color-primary);
+}
+
+.btn-outline {
+    background-color: #ffffff;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary-container);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-primary-container);
+}
+
+[data-theme="dark"] .btn-outline {
+    background-color: var(--color-surface-container);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+/* ==========================================================================
+   2. Matricás Kártyák (.sticker-card & .card-pop)
+   ========================================================================== */
+.sticker-card {
+    background-color: var(--color-surface-container-lowest);
+    border-radius: var(--radius-xl); /* PONTOSAN rounded-xl (3rem = 48px) */
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.card-pop {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-pop:hover {
+    transform: scale(1.01) rotate(0.2deg);
+}
+
+/* Sarok díszítő csillag matricák */
+.sticker-badge-star {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 36px;
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+    font-variation-settings: 'FILL' 1;
+}
+
+/* ==========================================================================
+   3. Felső Rögzített Kapszulák (Source/főoldal/code.html PONTOS másolata)
+   ========================================================================== */
+.ribbon-capsules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md); /* gap-md (24px) */
+    margin-bottom: var(--space-lg); /* pb-lg (48px) */
+    position: sticky;
+    top: var(--header-height);
+    background: transparent; /* Nincs semmilyen fekete téglalap! */
+    padding: 0;
+    z-index: 20;
+}
+
+.ribbon-capsule {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md); /* gap-md (24px) */
+    padding: 24px; /* p-6 */
+    border-radius: var(--radius-xl); /* rounded-xl = 3rem (48px) PONTOSAN! */
+    border-bottom: 4px solid;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.ribbon-capsule-icon {
+    width: 48px; /* w-12 */
+    height: 48px; /* h-12 */
+    border-radius: var(--radius-md); /* rounded-2xl a forrásban = 1rem (16px) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ribbon-capsule-icon .material-symbols-outlined {
+    font-size: 32px; /* text-[32px] */
+}
+
+.ribbon-capsule-title {
+    font-size: var(--font-size-label-md); /* font-label-md text-label-md */
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ribbon-capsule-subtitle {
+    font-size: var(--font-size-label-sm); /* text-label-sm */
+    line-height: 1.2;
+}
+
+/* 1. Kapszula: Papírgyűjtés (Naptár)
+   Forrás: bg-tertiary-container/40 border-b-4 border-tertiary/20 hover:bg-tertiary-container */
+.capsule-calendar {
+    background-color: rgba(179, 237, 93, 0.4);
+    border-bottom-color: rgba(68, 105, 0, 0.2);
+    color: var(--color-on-tertiary-container);
+}
+
+.capsule-calendar:hover {
+    background-color: var(--color-tertiary-container);
+}
+
+.capsule-calendar .ribbon-capsule-icon {
+    background-color: rgba(68, 105, 0, 0.1);
+    color: var(--color-tertiary);
+}
+
+.capsule-calendar .ribbon-capsule-title {
+    color: var(--color-on-tertiary-container);
+}
+
+.capsule-calendar .ribbon-capsule-subtitle {
+    color: var(--color-on-tertiary-fixed-variant);
+}
+
+[data-theme="dark"] .capsule-calendar {
+    background-color: rgba(179, 237, 93, 0.2);
+    border-bottom-color: rgba(179, 237, 93, 0.4);
+}
+
+[data-theme="dark"] .capsule-calendar:hover {
+    background-color: rgba(179, 237, 93, 0.35);
+}
+
+[data-theme="dark"] .capsule-calendar .ribbon-capsule-icon {
+    background-color: rgba(179, 237, 93, 0.2);
+    color: #bbf06d;
+}
+
+[data-theme="dark"] .capsule-calendar .ribbon-capsule-title {
+    color: #c8f582;
+}
+
+[data-theme="dark"] .capsule-calendar .ribbon-capsule-subtitle {
+    color: #b3ed5d;
+}
+
+/* 2. Kapszula: Mai Ebédmenü
+   Forrás: bg-tertiary-container border-b-4 border-tertiary/30 hover:scale-[1.02] */
+.capsule-menu {
+    background-color: var(--color-tertiary-container); /* #b3ed5d */
+    border-bottom-color: rgba(68, 105, 0, 0.3);
+    color: var(--color-on-tertiary-container);
+}
+
+.capsule-menu:hover {
+    transform: scale(1.02);
+}
+
+.capsule-menu .ribbon-capsule-icon {
+    background-color: rgba(255, 255, 255, 0.5);
+    color: var(--color-tertiary);
+}
+
+.capsule-menu .ribbon-capsule-title {
+    color: var(--color-on-tertiary-container);
+}
+
+.capsule-menu .ribbon-capsule-subtitle {
+    color: var(--color-on-tertiary-fixed-variant);
+}
+
+[data-theme="dark"] .capsule-menu {
+    background-color: rgba(179, 237, 93, 0.3);
+    border-bottom-color: rgba(179, 237, 93, 0.5);
+}
+
+[data-theme="dark"] .capsule-menu .ribbon-capsule-icon {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #bbf06d;
+}
+
+[data-theme="dark"] .capsule-menu .ribbon-capsule-title {
+    color: #c8f582;
+}
+
+[data-theme="dark"] .capsule-menu .ribbon-capsule-subtitle {
+    color: #b3ed5d;
+}
+
+/* 3. Kapszula: Ovis program (Eredetileg Event: Alkotótábor)
+   Forrás: bg-secondary-container/20 border-b-4 border-secondary/20 hover:bg-secondary-container/40 */
+.capsule-preschool {
+    background-color: rgba(117, 191, 254, 0.2);
+    border-bottom-color: rgba(0, 99, 152, 0.2);
+    color: var(--color-on-secondary-container);
+}
+
+.capsule-preschool:hover {
+    background-color: rgba(117, 191, 254, 0.4);
+}
+
+.capsule-preschool .ribbon-capsule-icon {
+    background-color: rgba(0, 99, 152, 0.1);
+    color: var(--color-secondary);
+}
+
+.capsule-preschool .ribbon-capsule-title {
+    color: var(--color-on-secondary-container);
+}
+
+.capsule-preschool .ribbon-capsule-subtitle {
+    color: rgba(0, 77, 120, 0.8);
+}
+
+[data-theme="dark"] .capsule-preschool {
+    background-color: rgba(117, 191, 254, 0.2);
+    border-bottom-color: rgba(117, 191, 254, 0.4);
+}
+
+[data-theme="dark"] .capsule-preschool:hover {
+    background-color: rgba(117, 191, 254, 0.35);
+}
+
+[data-theme="dark"] .capsule-preschool .ribbon-capsule-icon {
+    background-color: rgba(117, 191, 254, 0.2);
+    color: #94ccff;
+}
+
+[data-theme="dark"] .capsule-preschool .ribbon-capsule-title {
+    color: #cde5ff;
+}
+
+[data-theme="dark"] .capsule-preschool .ribbon-capsule-subtitle {
+    color: #94ccff;
+}
+
+/* ==========================================================================
+   4. Hírfolyam Kártyák (.news-card)
+   Forrás: rounded-xl (3rem = 48px) border-4 border-primary-container shadow-xl
+   ========================================================================== */
+.news-feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.news-card {
+    border: 4px solid var(--color-primary-container);
+    border-radius: var(--radius-xl); /* PONTOSAN rounded-xl = 3rem (48px) */
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+}
+
+.news-card.border-secondary {
+    border-color: rgba(117, 191, 254, 0.5);
+}
+
+.news-card.border-tertiary {
+    border-color: var(--color-tertiary-container);
+}
+
+[data-theme="dark"] .news-card {
+    background-color: var(--color-surface-container-low);
+    border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .news-card.border-secondary {
+    border-color: var(--color-secondary-container);
+}
+
+[data-theme="dark"] .news-card.border-tertiary {
+    border-color: var(--color-tertiary-container);
+}
+
+/* Hírkártya fejléc
+   Forrás: p-md flex items-center gap-sm border-b-2 border-surface-container */
+.news-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-bottom: 2px solid var(--color-surface-container);
+}
+
+[data-theme="dark"] .news-card-header {
+    border-bottom: 2px solid var(--color-surface-container-high);
+}
+
+.news-card-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary-fixed);
+    border: 2px solid rgba(112, 93, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .news-card-avatar {
+    background-color: var(--color-primary-container);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.news-card-author {
+    font-size: var(--font-size-label-md);
+    font-weight: 700;
+    color: var(--color-on-surface);
+}
+
+.news-card-meta {
+    font-size: var(--font-size-label-sm);
+    color: var(--color-outline);
+}
+
+/* Kép konténer
+   Forrás: mx-4 my-2 rounded-xl border-2 border-surface-container */
+.news-card-media {
+    position: relative;
+    height: 450px;
+    width: calc(100% - 32px);
+    margin: 8px 16px;
+    border-radius: var(--radius-xl); /* rounded-xl = 3rem (48px) */
+    overflow: hidden;
+    border: 2px solid var(--color-surface-container);
+}
+
+[data-theme="dark"] .news-card-media {
+    border: 2px solid var(--color-surface-container-high);
+}
+
+.news-card-media img,
+.news-card-media-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease-in-out;
+}
+
+.news-card:hover .news-card-media img,
+.news-card:hover .news-card-media-bg {
+    transform: scale(1.05);
+}
+
+/* Hír tartalmi rész
+   Forrás: p-lg */
+.news-card-body {
+    padding: var(--space-lg); /* 48px */
+}
+
+.news-card-title {
+    font-size: var(--font-size-headline-md);
+    color: var(--color-on-surface);
+    margin-bottom: var(--space-sm);
+    line-height: 1.25;
+}
+
+.news-card-text {
+    font-size: var(--font-size-body-md);
+    color: var(--color-on-surface-variant);
+    margin-bottom: var(--space-md);
+    line-height: 1.5;
+}
+
+/* Kibontható extra tartalom rejtése/megjelenítése */
+.news-card-extra {
+    display: none;
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px dashed var(--color-outline-variant);
+    animation: fadeIn 0.3s ease-in;
+}
+
+.news-card.expanded .news-card-extra {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   5. A Hét Kérdése Kártya
+   Forrás: bg-primary-container/30 border-4 border-dashed border-primary/20 rounded-2xl p-md
+   ========================================================================== */
+.question-card {
+    background-color: rgba(255, 217, 61, 0.3);
+    border: 4px dashed rgba(112, 93, 0, 0.2);
+    border-radius: var(--radius-lg); /* rounded-2xl = 2rem (32px) */
+    padding: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .question-card {
+    background-color: rgba(255, 217, 61, 0.1);
+    border-color: rgba(255, 217, 61, 0.35);
+}
+
+.question-icon-wrap {
+    width: 64px; /* w-16 */
+    height: 64px; /* h-16 */
+    border-radius: var(--radius-full);
+    background-color: #ffffff;
+    border: 2px solid var(--color-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .question-icon-wrap {
+    background-color: var(--color-surface-container-high);
+    border-color: var(--color-primary);
+}
+
+.question-content {
+    flex-grow: 1;
+}
+
+.question-content h4 {
+    font-size: 20px;
+    color: var(--color-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.question-content p {
+    font-size: var(--font-size-body-md);
+    color: var(--color-on-surface-variant);
+    margin: 0;
+}
+
+/* ==========================================================================
+   6. Jobb Oldali Gyorselérési Kártyák (Source/főoldal/code.html PONTOS másolata)
+   ========================================================================== */
+.quick-widget-card {
+    background-color: #ffffff;
+    border-radius: var(--radius-xl); /* rounded-xl = 3rem (48px) PONTOSAN! */
+    padding: 24px; /* p-6 */
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: var(--shadow-card);
+}
+
+.quick-widget-card:hover {
+    transform: scale(1.02);
+}
+
+/* 1. Kártya: KRÉTA bejelentkezés (border-4 border-primary-container) */
+.quick-widget-card.border-primary {
+    border: 4px solid var(--color-primary-container);
+}
+
+/* 2. Kártya: GDPR tájékoztató (border-4 border-secondary-container/30) */
+.quick-widget-card.border-secondary {
+    border: 4px solid rgba(117, 191, 254, 0.3);
+}
+
+/* 3. Kártya: Felvételi körzeteink (border-4 border-tertiary-container/40) */
+.quick-widget-card.border-tertiary {
+    border: 4px solid rgba(179, 237, 93, 0.4);
+}
+
+/* 4. Kártya: Határtalanul! (border-4 border-primary-container/40) */
+.quick-widget-card.border-primary-light {
+    border: 4px solid rgba(255, 217, 61, 0.4);
+}
+
+.quick-widget-icon {
+    width: 48px; /* w-12 */
+    height: 48px; /* h-12 */
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.quick-widget-icon.icon-primary {
+    background-color: rgba(112, 93, 0, 0.1);
+    color: var(--color-primary);
+}
+
+.quick-widget-icon.icon-secondary {
+    background-color: rgba(0, 99, 152, 0.1);
+    color: var(--color-secondary);
+}
+
+.quick-widget-icon.icon-tertiary {
+    background-color: rgba(68, 105, 0, 0.1);
+    color: var(--color-tertiary);
+}
+
+.quick-widget-text {
+    font-size: var(--font-size-label-md);
+    font-weight: 700;
+}
+
+.quick-widget-text.text-primary {
+    color: var(--color-primary);
+}
+
+.quick-widget-text.text-on-surface {
+    color: var(--color-on-surface);
+}
+
+/* Sötét mód a jobb oldali modulokhoz */
+[data-theme="dark"] .quick-widget-card {
+    background-color: var(--color-surface-container-low);
+}
+
+[data-theme="dark"] .quick-widget-card.border-primary {
+    border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .quick-widget-card.border-secondary {
+    border-color: rgba(148, 204, 255, 0.4);
+}
+
+[data-theme="dark"] .quick-widget-card.border-tertiary {
+    border-color: rgba(187, 240, 109, 0.4);
+}
+
+[data-theme="dark"] .quick-widget-card.border-primary-light {
+    border-color: rgba(255, 217, 61, 0.35);
+}
+
+[data-theme="dark"] .quick-widget-icon.icon-primary {
+    background-color: rgba(255, 217, 61, 0.2);
+    color: var(--color-primary);
+}
+
+[data-theme="dark"] .quick-widget-icon.icon-secondary {
+    background-color: rgba(148, 204, 255, 0.2);
+    color: var(--color-secondary);
+}
+
+[data-theme="dark"] .quick-widget-icon.icon-tertiary {
+    background-color: rgba(187, 240, 109, 0.2);
+    color: var(--color-tertiary);
+}
+
+[data-theme="dark"] .quick-widget-text.text-primary {
+    color: var(--color-primary);
+}
+
+[data-theme="dark"] .quick-widget-text.text-on-surface {
+    color: var(--color-on-surface);
+}
+
+/* Dekoratív lebegő doodle a jobb sáv alján */
+.sidebar-doodle-wrap {
+    margin-top: 32px;
+    opacity: 0.25;
+    display: flex;
+    justify-content: center;
+}
+
+.sidebar-doodle-img {
+    width: 128px;
+    height: 128px;
+    background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLtSTqnKfvdG2HcaUVACCyNr1CTxbUFlajHdRv7h50vWwKjnSaRtvhHBNGUbfKxtbmxrTEEDmwtdLbTVqYPR9YJVTe_0HDLunl0ztzilbcYEzxqxgUYJOGd3zgp3BCcNc-gVPfUk6M7xwKLU48Wl1oPqUFH9LJeHj_OX2hGKeK9qvpcWnu54UpkwXaBBCGlOlvSANh_kThNy2taWTqF0sFt8N0IWTGHMPoFxXwmBH0VglQvagtuQWsf5kwV0');
+    background-size: 400% 400%;
+    background-position: 66% 66%;
+}
+
+.doodle-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* ==========================================================================
+   7. Felugró Modal Ablak (Naptár & Részletek - Zsuzsi 4. pontja)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease-in-out, visibility 0.25s ease-in-out;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-dialog {
+    background-color: var(--color-surface-container-lowest);
+    border: 4px solid var(--color-tertiary-container);
+    border-radius: var(--radius-xl); /* 3rem (48px) */
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-pop);
+    transform: scale(0.92);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.active .modal-dialog {
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 2px solid var(--color-surface-container);
+}
+
+.modal-header h3 {
+    color: var(--color-tertiary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.modal-close-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-on-surface);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+    background-color: var(--color-error-container);
+    color: var(--color-error);
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: var(--space-lg);
+}
+
+/* ==========================================================================
+   8. Kenyérmorzsa / Kapszula Lapozó (Zsuzsi 14. pontja)
+   ========================================================================== */
+.subpage-breadcrumbs {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.subpage-tab {
+    padding: 10px 24px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-label-md);
+    font-weight: 700;
+    color: var(--color-on-primary-fixed-variant);
+    background-color: var(--color-surface-container);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.subpage-tab.active {
+    background-color: var(--color-on-primary-fixed-variant);
+    color: #ffffff;
+}
+
+/* Reszponzív kapszulák */
+@media (max-width: 768px) {
+    .ribbon-capsules-grid {
+        grid-template-columns: 1fr;
+    }
+}
