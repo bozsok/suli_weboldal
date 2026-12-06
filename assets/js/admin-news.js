@@ -821,8 +821,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // -------------------------------------------------------------
-    // 7. Mentés, Szerkesztés, Törlés, Lista (API)
+    // 7. Mentés, Szerkesztés, Törlés, Lista (API) & Dinamikus Breadcrumb
     // -------------------------------------------------------------
+    const breadcrumbNav = document.getElementById('admin-breadcrumb');
+    let initialEditHandled = false;
+
+    function updateBreadcrumb(editingTitle) {
+        if (!breadcrumbNav) return;
+        const baseMarkup = `
+            <a href="../index.php" class="admin-breadcrumb-link">
+                <span class="material-symbols-outlined">home</span>
+                <span>Weboldal</span>
+            </a>
+            <span class="material-symbols-outlined admin-breadcrumb-sep">chevron_right</span>
+            <a href="index.php" class="admin-breadcrumb-link">
+                <span>Admin irányítópult</span>
+            </a>
+            <span class="material-symbols-outlined admin-breadcrumb-sep">chevron_right</span>
+        `;
+
+        if (editingTitle) {
+            const shortTitle = editingTitle.length > 42 ? editingTitle.slice(0, 42) + '…' : editingTitle;
+            breadcrumbNav.innerHTML = baseMarkup + `
+                <a href="fooldal.php" class="admin-breadcrumb-link" id="bc-reset-link">
+                    <span>Főoldal – Friss Hírek</span>
+                </a>
+                <span class="material-symbols-outlined admin-breadcrumb-sep">chevron_right</span>
+                <span class="admin-breadcrumb-current">Szerkesztés: ${escapeHtml(shortTitle)}</span>
+            `;
+            const bcReset = document.getElementById('bc-reset-link');
+            if (bcReset) {
+                bcReset.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    resetEditor();
+                });
+            }
+        } else {
+            breadcrumbNav.innerHTML = baseMarkup + `
+                <span class="admin-breadcrumb-current">Főoldal – Friss Hírek szerkesztése</span>
+            `;
+        }
+    }
+
     function resetEditor() {
         draft = createEmptyDraft();
         const radioA = form.querySelector('input[name="template"][value="A"]');
@@ -834,6 +874,10 @@ document.addEventListener('DOMContentLoaded', () => {
         statusSelect.value = draft.status;
         editorHeading.textContent = 'Főoldal – Friss Hírek szerkesztése';
         btnPublishLabel.textContent = 'Hír közzététele';
+        updateBreadcrumb('');
+        if (window.location.search.includes('edit=')) {
+            window.history.replaceState({}, '', 'fooldal.php');
+        }
         renderLiveCanvas();
     }
 
@@ -863,6 +907,8 @@ document.addEventListener('DOMContentLoaded', () => {
         statusSelect.value = draft.status;
         editorHeading.textContent = `Hír szerkesztése: ${draft.title}`;
         btnPublishLabel.textContent = 'Módosítások mentése';
+        updateBreadcrumb(draft.title);
+        window.history.replaceState({}, '', `fooldal.php?edit=${encodeURIComponent(draft.id)}`);
         renderLiveCanvas();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -944,6 +990,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json();
             currentNewsList = Array.isArray(data.news) ? data.news : [];
             renderNewsList();
+
+            if (!initialEditHandled) {
+                initialEditHandled = true;
+                const editId = new URLSearchParams(window.location.search).get('edit');
+                if (editId) {
+                    const target = currentNewsList.find(n => n.id === editId);
+                    if (target) loadItemIntoEditor(target);
+                }
+            }
         } catch {
             listContainer.innerHTML = '<p>Nem sikerült betölteni a híreket.</p>';
         }
@@ -964,6 +1019,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             currentNewsList = Array.isArray(data.news) ? data.news : [];
             renderNewsList();
+
+            if (!initialEditHandled) {
+                initialEditHandled = true;
+                const editId = new URLSearchParams(window.location.search).get('edit');
+                if (editId) {
+                    const target = currentNewsList.find(n => n.id === editId);
+                    if (target) loadItemIntoEditor(target);
+                }
+            }
             showToast(successMsg);
             return true;
         } catch {

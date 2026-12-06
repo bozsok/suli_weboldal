@@ -6,6 +6,19 @@ A projekt a [Semantic Versioning](https://semver.org/lang/hu/) irányelveit köv
 
 ---
 
+## [0.3.1] - 2026-12-06
+
+### Főoldali gyors-szerkesztő ceruza gomb és dinamikus Breadcrumb
+
+#### Hozzáadva (Added)
+* **Főoldali gyors-szerkesztő ceruza gomb (`assets/js/main.js`, `assets/css/components.css`):**
+  * Bejelentkezett admin munkamenet esetén minden főoldali hírkártya jobb felső sarkában megjelenik egy kerek szerkesztő ceruza ikon (`.admin-quick-edit-btn`), amely közvetlenül az adott hír szerkesztésére (`admin/fooldal.php?edit=<id>`) navigál. A nem bejelentkezett látogatók számára láthatatlan.
+* **Automatikus hírbetöltés és dinamikus Breadcrumb (`includes/admin-header.php`, `assets/js/admin-news.js`):**
+  * Az `?edit=<id>` URL-paraméter alapján a hírszerkesztő automatikusan betölti az adott hírt az élő sablonkártyába.
+  * A breadcrumb útvonaljelző dinamikusan kiegészül a szerkesztett hír címével (`Weboldal › Admin irányítópult › Főoldal – Friss Hírek › Szerkesztés: [Hír címe]`), és az *Új hír* vagy a *Főoldal – Friss Hírek* morzsa megnyomásakor visszaáll az alapállapotra.
+
+---
+
 ## [0.3.0] - 2026-12-06
 
 ### Adminisztrációs rendszer, Élő Sablonkártyás WYSIWYG Hírszerkesztő, Központi Lightbox és Helyi Betűtípus-előtöltés

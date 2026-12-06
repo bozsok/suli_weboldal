@@ -256,9 +256,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${extraHtml}
                     `;
 
+                    const editBtnHtml = adminSession ? `
+                        <a href="admin/fooldal.php?edit=${encodeURIComponent(item.id)}" class="admin-quick-edit-btn" title="Hír szerkesztése" aria-label="Hír szerkesztése">
+                            <span class="material-symbols-outlined">edit</span>
+                        </a>
+                    ` : '';
+
                     if (item.template === 'E') {
                         return `
                             <article class="news-card ${accentClass} sticker-card card-pop">
+                                ${editBtnHtml}
                                 <span class="material-symbols-outlined sticker-badge-star ${starClass}">star</span>
                                 ${headerHtml}
                                 <div class="news-card-body">${textHtml}</div>
@@ -269,6 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (item.template === 'D') {
                         return `
                             <article class="news-card ${accentClass} sticker-card card-pop">
+                                ${editBtnHtml}
                                 <span class="material-symbols-outlined sticker-badge-star ${starClass}">star</span>
                                 ${headerHtml}
                                 <div class="news-card-body">${textHtml}</div>
@@ -283,6 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const bodyBlock = `<div class="news-card-split-body">${textHtml}</div>`;
                         return `
                             <article class="news-card ${accentClass} sticker-card card-pop">
+                                ${editBtnHtml}
                                 <span class="material-symbols-outlined sticker-badge-star ${starClass}">star</span>
                                 ${headerHtml}
                                 <div class="${splitClass}">
@@ -294,6 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     return `
                         <article class="news-card ${accentClass} sticker-card card-pop">
+                            ${editBtnHtml}
                             <span class="material-symbols-outlined sticker-badge-star ${starClass}">star</span>
                             ${headerHtml}
                             ${item.image ? `<div class="news-card-media is-clickable" data-lightbox-group="${lbGroup}" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-index="0"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"></div>` : ''}

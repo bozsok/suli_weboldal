@@ -67,7 +67,7 @@ if (!isset($breadcrumb_current)) {
     </header>
 
     <div class="admin-shell">
-        <nav class="admin-breadcrumb" aria-label="Útvonaljelző">
+        <nav class="admin-breadcrumb" id="admin-breadcrumb" aria-label="Útvonaljelző">
             <a href="<?php echo $base_url; ?>index.php" class="admin-breadcrumb-link">
                 <span class="material-symbols-outlined">home</span>
                 <span>Weboldal</span>
@@ -78,6 +78,6 @@ if (!isset($breadcrumb_current)) {
             </a>
             <?php if (!empty($breadcrumb_current)): ?>
             <span class="material-symbols-outlined admin-breadcrumb-sep">chevron_right</span>
-            <span class="admin-breadcrumb-current"><?php echo htmlspecialchars($breadcrumb_current); ?></span>
+            <span class="admin-breadcrumb-current" id="admin-breadcrumb-current"><?php echo htmlspecialchars($breadcrumb_current); ?></span>
             <?php endif; ?>
         </nav>
