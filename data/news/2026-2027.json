@@ -1,0 +1,69 @@
+[
+    {
+        "id": "news-1796549235028-a678",
+        "template": "E",
+        "title": "A 8.c osztály is elballag!",
+        "author": "Iskolavezetőség",
+        "category": "Iskolai Esemény",
+        "avatarIcon": "school",
+        "accent": "primary",
+        "image": "",
+        "gallery": [
+            "assets/images/uploads/2026-2027/20261206092715_b64a2620.jpg",
+            "assets/images/uploads/2026-2027/20261206092715_e87d6a06.jpg",
+            "assets/images/uploads/2026-2027/20261206092715_7952f64e.jpg",
+            "assets/images/uploads/2026-2027/20261206092715_ce6eeebe.jpg",
+            "assets/images/uploads/2026-2027/20261206092715_d76d66c0.jpg"
+        ],
+        "summary": "Nem kis erőfesztésbe telt, de a <b>8.c osztályunk</b> is el fog ballagni. A képen az osztály nagyrésze látható.",
+        "details": "Valóban, a 8.c osztály sok erőfeszítésbe és fáradságba került, nekünk pedagógusoknak, hogy olyna állapotba kerüljenek, hogy elballaghassanak. Minden kedve szülő örült ennek a hírnek.",
+        "publishDate": "2026-12-06",
+        "status": "published",
+        "createdAt": "2026-12-06T09:27:15.028Z"
+    },
+    {
+        "id": "news-1796546984851-f2ee",
+        "template": "A",
+        "title": "Próba bejegyzés",
+        "author": "Iskolavezetőség",
+        "category": "Iskolai Esemény",
+        "avatarIcon": "school",
+        "accent": "primary",
+        "image": "",
+        "summary": "Egyik ballagó osztályunk.",
+        "details": "A <b>8.c osztály</b>&nbsp;is <i>elballag</i>. Nem <u>egyszerű </u>az osztály, mégis sikerül megugrani ezt a lécet.<br><br><ul><li>Barta Ambrus</li><li>Gulyás Csaba</li></ul>",
+        "publishDate": "2026-12-06",
+        "status": "published",
+        "createdAt": "2026-12-06T08:49:44.834Z"
+    },
+    {
+        "id": "news-2026-001",
+        "template": "A",
+        "title": "Szalagavató és Iskolai Bál: Jelentkezés elindult!",
+        "author": "Iskolavezetőség",
+        "category": "Iskolai Esemény",
+        "avatarIcon": "school",
+        "accent": "primary",
+        "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCtUDfsAVaJdEW7DqNeDI_fQZvF6TnHOunV2m4EBqlzU5n4pcu2wzbxg2hL2ViTlFnBXHbs6CM0NQq7XCgrqNr5XZcPzLsJTbCniH-mct86p14vocvzpxN6aV8CVSZbmITHEUA-NzLq_dL8zko1hJ9u7IVYYCPibiKi_Z9jfxqcV2vyQMfs7EvcHdp5Kd5S1BaoHMM1h_MnEI9T3-vG-MhDDlfpFuP5l7gD14RYHs-a21KIzuBaozzjUw",
+        "summary": "Nagy örömmel jelentjük be, hogy az idei bálunk előkészületei gőzerővel folynak. Várunk minden kedves szülőt, pedagógust és diákot egy felejthetetlen közösségi estére a városi sportcsarnokban.",
+        "details": "A program részletei:\n• 17:00 – Ünnepélyes megnyitó és a 8. osztályosok keringője\n• 18:30 – Vacsora a regisztrált vendégeknek\n• 20:00 – Tombolahúzás értékes felajánlásokkal\n• 21:00 – Élőzene és tánc kifulladásig\n\nA belépőjegyek és támogatói jegyek az iskola titkárságán és a szülői munkaközösség képviselőinél vásárolhatók meg.",
+        "publishDate": "2026-12-06",
+        "status": "published",
+        "createdAt": "2026-12-06T08:00:00+01:00"
+    },
+    {
+        "id": "news-2026-002",
+        "template": "A",
+        "title": "Megújuló energiaforrások a 6.b osztályban",
+        "author": "Természettudományi Munkaközösség",
+        "category": "Projektmunka",
+        "avatarIcon": "science",
+        "accent": "secondary",
+        "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCM5XQmuFIgKZ1XljJpkf2KK_bZDAbItUQwGcO9PrSnxBz4CmNeHCjQbNlfjy-kpcEJT13xDmpWiXDWaMaO0Zl0k2q3X7jYUgAQ-CF7IhFn398zP6psW2UsKkCfguAITZe-LEWXMIXM7tXcsrgwtabUzgSk63epOJbK2AJlngpzU_IDcS3-ji8jw9G5QFo_PF_2aVUlNFgMby5lyxnnO7oR4HIQBEE547DzSVHs744rhopWqHxgorgeqQ",
+        "summary": "A 6.b osztályos tanulóink egy különleges természettudományos projekt keretében vizsgálták a nap- és szélenergia gyakorlati hasznosítását, valamint működő maketteket építettek.",
+        "details": "A diákok kis csoportokban dolgoztak, és saját készítésű mini szélturbinákat, valamint napkollektor modelleket mutattak be a többi osztálynak a természettudományi laboratóriumban. Gratulálunk a felkészítő tanároknak és az ügyes diákoknak!",
+        "publishDate": "2026-12-05",
+        "status": "published",
+        "createdAt": "2026-12-05T10:00:00+01:00"
+    }
+]

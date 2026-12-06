@@ -6,6 +6,40 @@ A projekt a [Semantic Versioning](https://semver.org/lang/hu/) irányelveit köv
 
 ---
 
+## [0.3.0] - 2026-12-06
+
+### Adminisztrációs rendszer, Élő Sablonkártyás WYSIWYG Hírszerkesztő, Központi Lightbox és Helyi Betűtípus-előtöltés
+
+#### Hozzáadva (Added)
+* **Tanévenkénti JSON-alapú adattárolás & API (`data/config.json`, `data/news/2026-2027.json`, `api/news.php`, `server.js`):**
+  * Adatbázis nélküli, tanévenként bontott hírkezelés és feltöltött képek tanévenkénti mappaszervezése (`assets/images/uploads/<tanév>/`).
+  * Valódi mentés, szerkesztés, törlés és jóváhagyási státusz váltás (*Közzétéve* / *Jóváhagyásra vár*) az `/api/news.php` végponton keresztül helyi és éles Linux PHP környezetben egyaránt.
+* **Adminisztrációs felületek (`admin/login.php`, `admin/index.php`, `admin/fooldal.php`, `includes/admin-header.php`, `includes/admin-footer.php`, `assets/css/pages/admin.css`, `assets/js/admin-news.js`):**
+  * **Bejelentkező oldal (`admin/login.php`) és munkamenet-kezelés (`sessionStorage`):** A munkamenet a kijelentkezésig vagy a böngészőablak bezárásáig aktív marad.
+  * **Admin irányítópult (`admin/index.php`):** 5 területválasztó kártya (*Főoldal*, *Iskolánk*, *Közösség*, *Tudástár*, *Galéria*) és közös **breadcrumb (útvonaljelző)** sáv.
+  * **Megmaradó Breadcrumb sáv a nyilvános weboldalon (`#public-admin-bar`):** Bejelentkezett adminnál a főoldalon is látható marad az útvonaljelző (a *Weboldal* az első aktív morzsa), a fejléc gombja pedig *Admin felület*-re vált.
+  * **3 oszlopos, teljes képernyős Főoldal hírszerkesztő (`admin/fooldal.php`):**
+    1. *Bal oszlop:* 5 vizuális elrendezési sablon (**„A”** kép felül, **„B”** kép jobbra, **„C”** kép balra, **„D”** kép alul, **„E”** csak szöveg).
+    2. *Középső oszlop:* Kompakt, egy képernyőn átlátható **Élő sablonkártya** (`#live-canvas`), amelynek elemeire (Cím, Rövid bevezető, Részletes tartalom, Borítókép, `+ Kép hozzáadása`) kattintva tiszta szerkesztő modalok nyílnak meg (*Mégse / Alkalmazás* gombokkal).
+    3. *Jobb oszlop:* Publikálás beállításai (tanév, munkaközösség, kategória, keretszín, dátum, jóváhagyási állapot).
+  * **Valódi, valós idejű WYSIWYG szerkesztő (`#text-modal`):** 5 webes Google Fonts betűtípus (*Quicksand, Roboto, Merriweather, Caveat, JetBrains Mono*), teljes Word-szabványos `pt` betűméret-lista (`8–72 pt`), félkövér, dőlt, aláhúzott, alsó/felső index, listák, idézet és modalos hivatkozás beszúrása (`#link-modal`), beépített XSS-szűrővel (`sanitizeRichHtml`).
+  * **Automatikus képméret-optimalizálás és többképes galéria:** Feltöltéskor max. 1400px-es tömörített JPG mentés, az URL mező automatikus inaktiválása feltöltött képnél, valamint további képek hozzáadása a *Részletes tartalom* alá.
+* **Központi, bárhol használható Lightbox Galéria-megtekintő (`includes/footer.php`, `assets/css/components.css`, `assets/js/main.js`):**
+  * Teljes képernyős (20px margós) nagyított képnézegető nyilas és billentyűzetes (`←` / `→` / `ESC`) lapozással és képszámlálóval.
+* **Helyben tárolt `Quicksand` betűtípus (`assets/fonts/quicksand-latin*.woff2`):**
+  * `<link rel="preload">` előtöltés, `display=fallback` / `display=block` beállítás és `Cache-Control: immutable` fejléc a betűtípus-villanás (FOUT) megszüntetésére.
+* **`.gitignore` kiegészítése:** `assets/images/uploads/*` figyelmen kívül hagyása (`.gitkeep` kivételével), hogy a teszt- és felhasználói képek ne kerüljenek a Git-tárolóba.
+
+#### Módosítva (Changed)
+* **Főoldal (`index.php`, `assets/js/main.js`, `assets/css/components.css`):** A hírfolyam dinamikusan töltődik az `/api/news.php` végpontról, támogatva mind az 5 (**A–E**) sablont, a WYSIWYG formázásokat és a *Részletes tartalomban* nyíló többképes galériát Lightboxszal.
+* **Admin fejléc (`includes/admin-header.php`):** A felesleges „Weboldal megtekintése” gomb eltávolítása; a nyilvános felületre a breadcrumb *Weboldal* morzsájával lehet kilépni.
+
+#### Javítva (Fixed)
+* **Szövegszerkesztő fókuszkeret (`assets/css/pages/admin.css`):** A levágódó belső `textarea` fókuszkeret helyett a teljes külső `.editor-box:focus-within` kap körbefutó kék keretet.
+* **Előnézet modal („Esemény részletei” gomb):** Az előnézetben is működő `.js-expand-card` lenyitás és becsukás, a további képekkel a részletes tartalom alatt.
+
+---
+
 ## [0.2.0] - 2026-12-06
 
 ### Reszponzivitás, Kapszulák finomhangolása, „Vissza a tetejére” gomb és Inline CSS teljes kivezetése

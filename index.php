@@ -58,6 +58,8 @@ include 'includes/sidebar.php';
             </h2>
         </div>
 
+        <!-- Dinamikus hírfolyam a data/news/<tanév>.json alapján -->
+        <div class="news-feed" id="dynamic-news-feed">
         <!-- 1. Hír: Szalagavató és Bál (Zsuzsi 7. és 8. pontja: feltöltő megjelölve, Facebook-szerű kibontás) -->
         <article class="news-card sticker-card card-pop">
             <span class="material-symbols-outlined sticker-badge-star star-primary">star</span>
@@ -137,6 +139,7 @@ include 'includes/sidebar.php';
                 </button>
             </div>
         </article>
+        </div> <!-- /#dynamic-news-feed -->
 
         <!-- 3. Hír: Tanév rendje letölthető dokumentum -->
         <article class="news-card border-tertiary sticker-card card-pop news-card-doc">

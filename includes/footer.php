@@ -81,6 +81,27 @@ if (!isset($base_url)) {
         </div>
     </div>
 
+    <!-- Központi Lightbox Galéria-megtekintő Modal (bárhol használható az oldalon) -->
+    <div class="modal-overlay lightbox-overlay" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Képnagyító galéria">
+        <div class="lightbox-shell">
+            <div class="lightbox-topbar">
+                <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+                <button type="button" class="modal-close-btn js-close-lightbox" aria-label="Bezárás">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="lightbox-stage">
+                <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Előző kép">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <img src="" alt="Nagyított kép" class="lightbox-img" id="lightbox-img">
+                <button type="button" class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Következő kép">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Vissza az oldal tetejére gomb -->
     <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Vissza az oldal tetejére" title="Vissza az oldal tetejére">
         <span class="material-symbols-outlined">arrow_upward</span>

@@ -27,8 +27,124 @@ body.is-scroll-locked {
     padding-right: var(--scrollbar-width, 0px);
 }
 
-body.is-scroll-locked .app-header {
+body.is-scroll-locked .app-header,
+body.is-scroll-locked .public-admin-bar {
     padding-right: var(--scrollbar-width, 0px);
+}
+
+/* --- Nyilvános Oldalon Megjelenő Admin Breadcrumb Sáv (csak bejelentkezve) --- */
+body.has-admin-bar {
+    --admin-bar-height: 44px;
+}
+
+.public-admin-bar {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    height: 44px;
+    background-color: var(--color-surface-container-low);
+    border-bottom: 2px solid var(--color-outline-variant);
+    z-index: 95;
+}
+
+.public-admin-bar.is-visible {
+    display: block;
+}
+
+.public-admin-bar-inner {
+    max-width: var(--max-content-width);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 3vw, var(--margin-desktop));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.public-admin-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.public-admin-crumb-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.public-admin-crumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-on-surface-variant);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.public-admin-crumb-link:hover {
+    background-color: var(--color-primary-fixed);
+    color: var(--color-primary);
+}
+
+[data-theme="dark"] .public-admin-crumb-link:hover {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+}
+
+.public-admin-crumb-current .material-symbols-outlined,
+.public-admin-crumb-link .material-symbols-outlined,
+.public-admin-sep {
+    font-size: 18px;
+}
+
+.public-admin-sep {
+    color: var(--color-outline);
+}
+
+.public-admin-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.public-admin-user {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-outline);
+}
+
+.public-admin-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-error-container);
+    color: var(--color-on-error-container);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.public-admin-logout-btn:hover {
+    background-color: var(--color-error);
+    color: var(--color-on-error);
+}
+
+.public-admin-logout-btn .material-symbols-outlined {
+    font-size: 16px;
 }
 
 [data-theme="dark"] .app-header {
@@ -229,7 +345,7 @@ body.is-scroll-locked .app-header {
     display: flex;
     max-width: var(--max-content-width);
     margin: 0 auto;
-    padding-top: var(--header-height);
+    padding-top: calc(var(--header-height) + var(--admin-bar-height, 0px));
     padding-left: clamp(16px, 3vw, var(--margin-desktop));
     padding-right: clamp(16px, 3vw, var(--margin-desktop));
     min-height: 100vh;
@@ -241,8 +357,8 @@ body.is-scroll-locked .app-header {
     width: var(--sidebar-width);
     flex-shrink: 0;
     position: sticky;
-    top: var(--header-height);
-    height: calc(100vh - var(--header-height));
+    top: calc(var(--header-height) + var(--admin-bar-height, 0px));
+    height: calc(100vh - var(--header-height) - var(--admin-bar-height, 0px));
     padding-top: var(--space-lg);
     padding-bottom: var(--space-lg);
     display: flex;
@@ -383,8 +499,8 @@ body.is-scroll-locked .app-header {
     width: var(--sidebar-width);
     flex-shrink: 0;
     position: sticky;
-    top: var(--header-height);
-    height: calc(100vh - var(--header-height));
+    top: calc(var(--header-height) + var(--admin-bar-height, 0px));
+    height: calc(100vh - var(--header-height) - var(--admin-bar-height, 0px));
     padding-top: var(--space-lg);
     padding-bottom: var(--space-lg);
     display: flex;

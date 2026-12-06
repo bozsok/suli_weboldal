@@ -46,3 +46,8 @@ Source/
 # Helyi AI és asszisztens ideiglenes fájlok
 .gemini/
 
+# Felhasználók által feltöltött és tesztképek (a mappa megmarad a .gitkeep miatt)
+assets/images/uploads/*
+!assets/images/uploads/.gitkeep
+
+

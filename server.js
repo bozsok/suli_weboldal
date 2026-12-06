@@ -24,6 +24,7 @@ const MIME_TYPES = {
     '.jpeg': 'image/jpeg',
     '.gif': 'image/gif',
     '.svg': 'image/svg+xml',
+    '.webp': 'image/webp',
     '.ico': 'image/x-icon',
     '.woff2': 'font/woff2',
     '.woff': 'font/woff',
@@ -41,6 +42,16 @@ function renderPhpTemplate(filePath, scope = {}) {
 
     let code = fs.readFileSync(filePath, 'utf-8');
     const fileDir = path.dirname(filePath);
+
+    // Feltételes page_css blokk kezelése
+    code = code.replace(/<\?php\s+if\s*\(\s*isset\(\$page_css\)[\s\S]*?:\s*\?>([\s\S]*?)<\?php\s+endif;\s*\?>/g, (m, inner) => {
+        return scope.page_css ? inner : '';
+    });
+
+    // Feltételes breadcrumb elem kezelése ($breadcrumb_current)
+    code = code.replace(/<\?php\s+if\s*\(\s*!empty\(\$breadcrumb_current\)\s*\):\s*\?>([\s\S]*?)<\?php\s+endif;\s*\?>/g, (m, inner) => {
+        return scope.breadcrumb_current ? inner : '';
+    });
 
     // Feldolgozzuk a <?php ... ?> blokkokat
     const rendered = code.replace(/<\?php([\s\S]*?)\?>/g, (match, phpBlock) => {
@@ -116,11 +127,196 @@ function renderPhpTemplate(filePath, scope = {}) {
     return rendered;
 }
 
+/**
+ * Helyi Hírek API végpont (/api/news.php) – az éles PHP végpont pontos tükre
+ */
+function handleNewsApi(req, res, reqUrlObj) {
+    const configPath = path.join(ROOT_DIR, 'data', 'config.json');
+    if (!fs.existsSync(configPath)) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'A konfigurációs fájl nem található.' }));
+        return;
+    }
+
+    const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    const activeYear = config.activeSchoolYear || '2026-2027';
+    let requestedYear = reqUrlObj.searchParams.get('year') || activeYear;
+    if (!/^\d{4}-\d{4}$/.test(requestedYear)) {
+        requestedYear = activeYear;
+    }
+
+    const newsDir = path.join(ROOT_DIR, 'data', 'news');
+    if (!fs.existsSync(newsDir)) {
+        fs.mkdirSync(newsDir, { recursive: true });
+    }
+    const newsFile = path.join(newsDir, `${requestedYear}.json`);
+    if (!fs.existsSync(newsFile)) {
+        fs.writeFileSync(newsFile, '[]', 'utf-8');
+    }
+
+    const readList = () => {
+        try {
+            const parsed = JSON.parse(fs.readFileSync(newsFile, 'utf-8'));
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    };
+
+    const writeList = (list) => {
+        fs.writeFileSync(newsFile, JSON.stringify(list, null, 4), 'utf-8');
+    };
+
+    const saveBase64Image = (dataUrl) => {
+        const match = dataUrl.match(/^data:image\/(jpeg|png|webp);base64,(.+)$/);
+        if (!match) return null;
+        const ext = match[1] === 'jpeg' ? 'jpg' : match[1];
+        const buffer = Buffer.from(match[2], 'base64');
+        if (buffer.length > 5 * 1024 * 1024) return null;
+
+        const uploadDir = path.join(ROOT_DIR, 'assets', 'images', 'uploads', requestedYear);
+        if (!fs.existsSync(uploadDir)) {
+            fs.mkdirSync(uploadDir, { recursive: true });
+        }
+
+        const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+        const rand = Math.random().toString(16).slice(2, 10);
+        const filename = `${stamp}_${rand}.${ext}`;
+        fs.writeFileSync(path.join(uploadDir, filename), buffer);
+        return `assets/images/uploads/${requestedYear}/${filename}`;
+    };
+
+    if (req.method === 'GET') {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({
+            schoolYear: requestedYear,
+            config,
+            news: readList()
+        }));
+        return;
+    }
+
+    if (req.method === 'POST') {
+        let body = '';
+        req.on('data', chunk => {
+            body += chunk.toString();
+            if (body.length > 25 * 1024 * 1024) {
+                req.destroy();
+            }
+        });
+        req.on('end', () => {
+            let payload;
+            try {
+                payload = JSON.parse(body);
+            } catch {
+                res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+                res.end(JSON.stringify({ error: 'Érvénytelen JSON kérés.' }));
+                return;
+            }
+
+            const action = payload.action || 'save';
+            let list = readList();
+
+            if (action === 'delete') {
+                list = list.filter(item => item.id !== payload.id);
+                writeList(list);
+                res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+                res.end(JSON.stringify({ ok: true, news: list }));
+                return;
+            }
+
+            if (action === 'toggle_status') {
+                list = list.map(item => {
+                    if (item.id === payload.id) {
+                        return { ...item, status: item.status === 'published' ? 'pending' : 'published' };
+                    }
+                    return item;
+                });
+                writeList(list);
+                res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+                res.end(JSON.stringify({ ok: true, news: list }));
+                return;
+            }
+
+            const itemData = payload.item || {};
+            const title = (itemData.title || '').trim();
+            const summary = (itemData.summary || '').trim();
+            if (!title || !summary) {
+                res.writeHead(422, { 'Content-Type': 'application/json; charset=utf-8' });
+                res.end(JSON.stringify({ error: 'A hír címe és rövid bevezetője kötelező.' }));
+                return;
+            }
+
+            let imageValue = (itemData.image || '').trim();
+            if (imageValue.startsWith('data:image/')) {
+                const savedPath = saveBase64Image(imageValue);
+                if (savedPath) imageValue = savedPath;
+            }
+
+            const gallery = [];
+            if (Array.isArray(itemData.gallery)) {
+                for (const gImg of itemData.gallery) {
+                    const gVal = String(gImg || '').trim();
+                    if (!gVal) continue;
+                    if (gVal.startsWith('data:image/')) {
+                        const savedPath = saveBase64Image(gVal);
+                        if (savedPath) gallery.push(savedPath);
+                    } else {
+                        gallery.push(gVal);
+                    }
+                }
+            }
+
+            const allowedTemplates = ['A', 'B', 'C', 'D', 'E'];
+            const allowedAccents = ['primary', 'secondary', 'tertiary'];
+            const nowIso = new Date().toISOString();
+
+            const record = {
+                id: (itemData.id || '').trim() || `news-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`,
+                template: allowedTemplates.includes(itemData.template) ? itemData.template : 'A',
+                title,
+                author: (itemData.author || 'Iskolavezetőség').trim(),
+                category: (itemData.category || 'Iskolai Esemény').trim(),
+                avatarIcon: (itemData.avatarIcon || 'school').trim(),
+                accent: allowedAccents.includes(itemData.accent) ? itemData.accent : 'primary',
+                image: imageValue,
+                gallery,
+                summary,
+                details: (itemData.details || '').trim(),
+                publishDate: (itemData.publishDate || nowIso.slice(0, 10)).trim(),
+                status: itemData.status === 'pending' ? 'pending' : 'published',
+                createdAt: itemData.createdAt || nowIso
+            };
+
+            const existingIdx = list.findIndex(item => item.id === record.id);
+            if (existingIdx >= 0) {
+                list[existingIdx] = record;
+            } else {
+                list.unshift(record);
+            }
+
+            writeList(list);
+            res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+            res.end(JSON.stringify({ ok: true, item: record, news: list }));
+        });
+        return;
+    }
+
+    res.writeHead(405, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Nem támogatott HTTP metódus.' }));
+}
+
 const server = http.createServer((req, res) => {
-    let reqUrl = decodeURI(req.url.split('?')[0]);
+    const reqUrlObj = new URL(req.url, `http://localhost:${PORT}`);
+    let reqUrl = decodeURI(reqUrlObj.pathname);
     if (reqUrl === '/') reqUrl = '/index.php';
 
     console.log(`[${req.method}] ${reqUrl}`);
+
+    if (reqUrl === '/api/news.php') {
+        handleNewsApi(req, res, reqUrlObj);
+        return;
+    }
 
     let filePath = path.join(ROOT_DIR, reqUrl);
 
@@ -155,7 +351,11 @@ const server = http.createServer((req, res) => {
             res.end('Hiba a fájl beolvasása közben.');
             return;
         }
-        res.writeHead(200, { 'Content-Type': contentType });
+        const headers = { 'Content-Type': contentType };
+        if (ext === '.woff2' || ext === '.woff' || ext === '.ttf') {
+            headers['Cache-Control'] = 'public, max-age=31536000, immutable';
+        }
+        res.writeHead(200, headers);
         res.end(data);
     });
 });

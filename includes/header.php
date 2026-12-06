@@ -17,11 +17,15 @@ if (!isset($page_title)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($page_title); ?></title>
 
-    <!-- Google Betűtípusok & Anyag Ikonok -->
+    <!-- Helyi Quicksand betűtípus előtöltése (nincs FOUT villanás) -->
+    <link rel="preload" href="<?php echo $base_url; ?>assets/fonts/quicksand-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?php echo $base_url; ?>assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Kiegészítő Google Betűtípusok & Material Ikonok -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=fallback" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
     <!-- Külső Tiszta CSS Architektúra (Nincs Tailwind CDN, nincs előfordítás) -->
     <link rel="stylesheet" href="<?php echo $base_url; ?>assets/css/variables.css">
@@ -62,10 +66,10 @@ if (!isset($page_title)) {
                         <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
                     </button>
 
-                    <!-- Bejelentkezés Gomb -->
-                    <a href="<?php echo $base_url; ?>admin/index.php" class="btn-tactile btn-primary header-login-btn">
-                        <span class="material-symbols-outlined">login</span>
-                        <span>Bejelentkezés</span>
+                    <!-- Bejelentkezés / Admin Gomb -->
+                    <a href="<?php echo $base_url; ?>admin/login.php" class="btn-tactile btn-primary header-login-btn" id="header-auth-btn" data-admin-href="<?php echo $base_url; ?>admin/index.php">
+                        <span class="material-symbols-outlined" id="header-auth-icon">login</span>
+                        <span id="header-auth-label">Bejelentkezés</span>
                     </a>
 
                     <!-- Mobil Menü Gomb -->
@@ -76,6 +80,35 @@ if (!isset($page_title)) {
             </div>
         </div>
     </header>
+
+    <!-- Csak bejelentkezett adminnál megjelenő Breadcrumb Sáv -->
+    <div class="public-admin-bar" id="public-admin-bar" aria-label="Adminisztrációs útvonaljelző">
+        <div class="public-admin-bar-inner">
+            <nav class="public-admin-breadcrumb">
+                <span class="public-admin-crumb-current">
+                    <span class="material-symbols-outlined">home</span>
+                    <span>Weboldal</span>
+                </span>
+                <span class="material-symbols-outlined public-admin-sep">chevron_right</span>
+                <a href="<?php echo $base_url; ?>admin/index.php" class="public-admin-crumb-link">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Admin irányítópult</span>
+                </a>
+                <span class="material-symbols-outlined public-admin-sep">chevron_right</span>
+                <a href="<?php echo $base_url; ?>admin/fooldal.php" class="public-admin-crumb-link">
+                    <span class="material-symbols-outlined">edit_note</span>
+                    <span>Főoldal szerkesztése</span>
+                </a>
+            </nav>
+            <div class="public-admin-bar-actions">
+                <span class="public-admin-user" id="public-admin-user"></span>
+                <button type="button" class="public-admin-logout-btn js-admin-logout" data-redirect="<?php echo $base_url; ?>index.php">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Kijelentkezés</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Mobil Fiókmenü Háttér -->
     <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
