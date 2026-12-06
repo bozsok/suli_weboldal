@@ -39,8 +39,8 @@ if (!isset($active_page)) {
     <a href="<?php echo $base_url; ?>iskolank/elerhetosegek.php" class="sidebar-contact-card" title="Ugrás a részletes elérhetőségekhez">
         <div class="sidebar-contact-title">Elérhetőség:</div>
         <div class="sidebar-contact-info">
-            H-2750 Nagykőrös, Hősök tere 1.<br>
-            +36-53/350-058
+            H-2750 Nagykőrös, Vadas utca 1.<br>
+            +36-30/752-30-46
         </div>
         <span class="material-symbols-outlined sidebar-contact-bg-icon">contact_support</span>
     </a>

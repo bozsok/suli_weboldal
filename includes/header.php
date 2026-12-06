@@ -41,7 +41,7 @@ if (!isset($page_title)) {
                 <div class="brand-badge">
                     P
                     <div class="brand-smiley">
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sentiment_satisfied</span>
+                        <span class="material-symbols-outlined icon-filled">sentiment_satisfied</span>
                     </div>
                 </div>
                 <h1 class="brand-title">Petőfi Sándor <span class="brand-title-accent">Iskola</span></h1>
@@ -63,19 +63,22 @@ if (!isset($page_title)) {
                     </button>
 
                     <!-- Bejelentkezés Gomb -->
-                    <a href="<?php echo $base_url; ?>admin/index.php" class="btn-tactile btn-primary" style="display: none; @media(min-width: 768px){display:inline-flex;}">
+                    <a href="<?php echo $base_url; ?>admin/index.php" class="btn-tactile btn-primary header-login-btn">
                         <span class="material-symbols-outlined">login</span>
                         <span>Bejelentkezés</span>
                     </a>
 
                     <!-- Mobil Menü Gomb -->
-                    <button type="button" class="mobile-menu-btn" title="Menü megnyitása">
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Menü megnyitása" title="Menü megnyitása">
                         <span class="material-symbols-outlined">menu</span>
                     </button>
                 </div>
             </div>
         </div>
     </header>
+
+    <!-- Mobil Fiókmenü Háttér -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
 
     <!-- Fő 3 Oszlopos Layout Tartó -->
     <div class="app-layout">

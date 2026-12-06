@@ -6,6 +6,46 @@ A projekt a [Semantic Versioning](https://semver.org/lang/hu/) irányelveit köv
 
 ---
 
+## [0.2.0] - 2026-12-06
+
+### Reszponzivitás, Kapszulák finomhangolása, „Vissza a tetejére” gomb és Inline CSS teljes kivezetése
+
+#### Hozzáadva (Added)
+* **Teljes körű reszponzív kialakítás (`assets/css/layout.css`, `assets/css/components.css`, `assets/js/main.js`):**
+  * Rugalmas oldalsó margók (`clamp(16px, 3vw, 64px)`) és töréspontok (`1360px`, `1180px`, `960px`, `768px`, `640px`).
+  * **1180px alatt:** a jobb oldali gyorselérési kártyák 2 oszlopos rácsként a fő tartalom alá rendeződnek, így tableten és mobilon is elérhetők maradnak.
+  * **960px alatt:** működő, balról becsúszó mobil fiókmenü (drawer) háttérsötétítéssel (`#mobile-nav-backdrop`), ESC és háttérre kattintásos bezárással.
+  * **768px alatt:** a felső 3 kapszula 1 oszlopos elrendezésre vált, és ekkor oldódik fel a ragadósságuk (`position: static`), hogy mobilon ne takarják ki a képernyőt; 960px és 769px között továbbra is ragadósak maradnak.
+* **„Vissza az oldal tetejére” gomb (`includes/footer.php`, `assets/css/components.css`, `assets/js/main.js`):**
+  * 300px lefelé görgetés után megjelenő, a *Petőfi Scholastic Tactile* stílushoz illeszkedő kerek gomb a jobb alsó sarokban, amely sima görgetéssel (`smooth`) az oldal tetejére visz.
+* **Tiszta CSS-osztályok az inline stílusok kiváltására:** `.is-scrolled`, `body.is-scroll-locked`, `.icon-filled`, `.news-feed-header`, `.news-card-doc`, `.calendar-events-box`, `.modal-actions` stb.
+
+#### Módosítva (Changed)
+* **Középső 3 kapszula (`index.php`, `assets/css/components.css`):**
+  * Kompaktabb méretezés (`padding: 14px 16px`, 42px-es ikon) és garantáltan 2 soros, sortörésmentes elrendezés (`white-space: nowrap; text-overflow: ellipsis`).
+  * Ragadós (sticky) pozícióban 16px eltartás a fejléc aljától (`top: calc(var(--header-height) + 16px)`).
+  * Áttetsző hátterek helyett tömör, nem átlátszó színek világos módban (`#dff5bc` és `#e0edf6`) és sötét módban (`#273813`, `#304716`, `#162d40`) egyaránt.
+* **Jobb oldali kapszulák (`assets/css/components.css`):**
+  * Kompaktabb méretezés és garantáltan 1 soros szövegmegjelenítés sortörés nélkül.
+  * Szövegvastagság visszaállítása félkövérről (`700`) normál súlyra (`500`).
+* **Bal oldali navigáció (`assets/css/layout.css`):**
+  * Menütérközök csökkentése (`gap: 4px`, `padding: 12px 20px`) a feszesebb megjelenésért.
+* **Kapszula hover állapotok (`assets/css/components.css`):**
+  * Jól látható, tiszta háttér- és keretszín-váltás világos és sötét módban egyaránt, méretnövekedés és elmozdulás nélkül.
+
+#### Javítva (Fixed)
+* **Aktív „Főoldal” menüpont kijelölése (`server.js`):** A helyi PHP-sablon renderelő korábban a `===` összehasonlítást értékadásnak értelmezte, ezért elmaradt az `active` osztály. Javítva az `if (!isset(...))` őrökkel együtt.
+* **Naptár modal megnyitás/bezárás elugrása (`assets/js/main.js`, `assets/css/layout.css`):** Görgetősáv-szélesség kompenzáció (`--scrollbar-width`) a `body.is-scroll-locked` osztállyal és a 250 ms-os bezárási animáció utáni visszaállítással, így sem nyitáskor, sem bezáráskor nem ugrik el sem a háttér, sem a modal ablaka.
+* **Fejléc „Bejelentkezés” gomb (`includes/header.php`, `assets/css/layout.css`):** Hibás inline `@media` stílus lecserélése tiszta `.header-login-btn` osztályra.
+
+#### Eltávolítva (Removed)
+* **Összes inline `style="..."` attribútum** a PHP sablonokból (`index.php`, `includes/header.php`, `includes/footer.php`) és a JS-ből (`.app-header` és `body` közvetlen `.style.` módosításai).
+* **Összes hover méretnövekedés (`scale`)** a kapszulákról, hírkártyákról, képekről és a modal bezáró gombjáról.
+* **Összes Y irányú hover elmozdulás (`translateY`)** a teljes projekt CSS-fájljaiból (`.btn-tactile`, `.scroll-top-btn`, `.sidebar-contact-card`, `.footer-link-pill`).
+* A felesleges `(Naptár)` szöveg az 1. felső kapszulából.
+
+---
+
 ## [0.1.0] - 2026-11-04
 
 ### Kezdeti architektúra & Főoldal átültetése Tailwindről tiszta CSS-re

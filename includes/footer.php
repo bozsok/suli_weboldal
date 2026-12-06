@@ -42,32 +42,32 @@ if (!isset($base_url)) {
             <div class="modal-body">
                 <p>Tekintse meg az aktuális félév legfontosabb iskolai eseményeit, szüneteit és rendezvényeit!</p>
                 
-                <div style="background-color: var(--color-surface-container); border-radius: var(--radius-md); padding: 20px; margin: 16px 0;">
-                    <h4 style="color: var(--color-tertiary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <div class="calendar-events-box">
+                    <h4 class="calendar-events-title">
                         <span class="material-symbols-outlined">event</span>
                         Közelgő kiemelt események
                     </h4>
-                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
-                        <li style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--color-outline-variant); padding-bottom: 8px;">
+                    <ul class="calendar-events-list">
+                        <li class="calendar-event-item">
                             <strong>Papírgyűjtés (Őszi akció)</strong>
                             <span>2024. szept. 15. 08:00</span>
                         </li>
-                        <li style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--color-outline-variant); padding-bottom: 8px;">
+                        <li class="calendar-event-item">
                             <strong>Ismerkedj velünk keddenként (Ovis program)</strong>
                             <span>Minden kedden 16:30</span>
                         </li>
-                        <li style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--color-outline-variant); padding-bottom: 8px;">
+                        <li class="calendar-event-item">
                             <strong>Őszi szünet kezdete</strong>
                             <span>2024. okt. 28.</span>
                         </li>
-                        <li style="display: flex; justify-content: space-between; padding-bottom: 4px;">
+                        <li class="calendar-event-item">
                             <strong>Szalagavató és Iskolai Bál</strong>
                             <span>2024. nov. 15. 17:00</span>
                         </li>
                     </ul>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+                <div class="modal-actions">
                     <a href="<?php echo $base_url; ?>tudastar/tanev-rendje.php" class="btn-tactile btn-outline">
                         <span class="material-symbols-outlined">menu_book</span>
                         Teljes tanév rendje
@@ -80,6 +80,11 @@ if (!isset($base_url)) {
             </div>
         </div>
     </div>
+
+    <!-- Vissza az oldal tetejére gomb -->
+    <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Vissza az oldal tetejére" title="Vissza az oldal tetejére">
+        <span class="material-symbols-outlined">arrow_upward</span>
+    </button>
 
     <!-- Fő JavaScript fájl -->
     <script src="<?php echo $base_url; ?>assets/js/main.js"></script>

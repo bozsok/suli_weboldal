@@ -18,6 +18,19 @@
     transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.app-header.is-scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+body.is-scroll-locked {
+    overflow: hidden;
+    padding-right: var(--scrollbar-width, 0px);
+}
+
+body.is-scroll-locked .app-header {
+    padding-right: var(--scrollbar-width, 0px);
+}
+
 [data-theme="dark"] .app-header {
     background-color: rgba(27, 28, 25, 0.92);
 }
@@ -26,7 +39,7 @@
     max-width: var(--max-content-width);
     height: 100%;
     margin: 0 auto;
-    padding: 0 var(--margin-desktop);
+    padding: 0 clamp(16px, 3vw, var(--margin-desktop));
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -178,6 +191,10 @@
     transform: scale(1.05);
 }
 
+.header-login-btn {
+    padding: 10px 22px;
+}
+
 .mobile-menu-btn {
     display: none;
     width: 44px;
@@ -189,6 +206,22 @@
     justify-content: center;
 }
 
+.mobile-nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 110;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.mobile-nav-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
 /* ==========================================================================
    Fő Layout (3 oszlopos asztali struktúra)
    ========================================================================== */
@@ -197,8 +230,8 @@
     max-width: var(--max-content-width);
     margin: 0 auto;
     padding-top: var(--header-height);
-    padding-left: var(--margin-desktop);
-    padding-right: var(--margin-desktop);
+    padding-left: clamp(16px, 3vw, var(--margin-desktop));
+    padding-right: clamp(16px, 3vw, var(--margin-desktop));
     min-height: 100vh;
     gap: var(--space-md);
 }
@@ -221,14 +254,14 @@
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: 4px;
 }
 
 .nav-link {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
-    padding: 16px 24px;
+    gap: 16px;
+    padding: 12px 20px;
     border-radius: var(--radius-xl);
     font-size: var(--font-size-label-md);
     font-weight: var(--font-weight-label-md);
@@ -294,7 +327,6 @@
 }
 
 .sidebar-contact-card:hover {
-    transform: translateY(-2px);
     background-color: rgba(117, 191, 254, 0.25);
     border-color: var(--color-secondary);
 }
@@ -339,9 +371,10 @@
 /* Zsuzsi 1. és 2. pontja: Kicsit szélesebb legyen (max-w: 960px) és önállóan görgethető */
 .main-content {
     flex-grow: 1;
-    max-width: 960px;
+    min-width: 0;
+    max-width: 980px;
     margin: 0 auto;
-    padding: var(--space-md) var(--space-lg);
+    padding: var(--space-md) var(--space-sm);
     width: 100%;
 }
 
@@ -356,7 +389,7 @@
     padding-bottom: var(--space-lg);
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: 16px;
     overflow-y: auto;
 }
 
@@ -420,40 +453,109 @@
 
 .footer-link-pill:hover {
     background-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
 }
 
 /* ==========================================================================
    Reszponzív nézetek (Média lekérdezések)
    ========================================================================== */
-@media (max-width: 1280px) {
-    .app-quick-sidebar {
-        display: none;
+@media (max-width: 1360px) {
+    .app-layout {
+        gap: 16px;
     }
-    .header-container,
-    .app-layout,
-    .footer-container {
-        padding-left: var(--space-md);
-        padding-right: var(--space-md);
+    .app-sidebar {
+        width: 248px;
+    }
+    .app-quick-sidebar {
+        width: 272px;
+    }
+}
+
+@media (max-width: 1180px) {
+    .app-layout {
+        flex-wrap: wrap;
+    }
+    .main-content {
+        flex: 1 1 0;
+        padding: var(--space-md) var(--space-xs);
+    }
+    .app-quick-sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        padding-top: var(--space-sm);
+        padding-bottom: var(--space-md);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        overflow-y: visible;
+    }
+    .sidebar-doodle-wrap {
+        display: none;
     }
 }
 
 @media (max-width: 960px) {
     .app-sidebar {
-        display: none; /* Mobil drawer menübe kerül */
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        bottom: 0;
+        height: calc(100vh - var(--header-height));
+        width: min(300px, 85vw);
+        background-color: var(--color-surface);
+        padding: var(--space-md) 20px;
+        z-index: 120;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease-in-out;
+        box-shadow: var(--shadow-pop);
+    }
+    .app-sidebar.is-open {
+        transform: translateX(0);
     }
     .mobile-menu-btn {
         display: flex;
     }
-    .header-search {
+    .header-search,
+    .header-login-btn {
         display: none;
     }
     .main-content {
-        padding: var(--space-md) var(--space-sm);
+        flex: 1 1 100%;
+        padding: var(--space-md) 0;
     }
     .footer-container {
         flex-direction: column;
         text-align: center;
+        padding: var(--space-lg) var(--space-md);
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --header-height: 76px;
+    }
+    .header-brand {
+        gap: 12px;
+    }
+    .brand-badge {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+    .brand-smiley {
+        width: 24px;
+        height: 24px;
+        top: -8px;
+        right: -8px;
+    }
+    .brand-smiley .material-symbols-outlined {
+        font-size: 16px;
+    }
+    .brand-title {
+        font-size: 18px;
+    }
+    .app-quick-sidebar {
+        grid-template-columns: 1fr;
     }
 }
 

@@ -14,8 +14,10 @@
 * **Sötét/Világos Mód:** Natív CSS Custom Properties (CSS-változók) használatával, `data-theme` vagy `.dark` osztálykapcsolással.
 * **Kritikus szabályok:**
   * **Tilos az `!important` használata!**
+  * **Tilos az inline CSS (`style="..."`) használata** a HTML/PHP sablonokban és a JS-ben (minden vizuális állapot külső CSS-osztályokkal és CSS-változókkal kezelendő).
+  * **Tilos a hover méretnövekedés (`scale`) és Y irányú elmozdulás (`translateY`)** a kapszulákon, kártyákon, képeken és gombokon; helyette tiszta, jól látható szín- és keretváltást használunk.
   * Tilos fejből kódolni: forrás- és célfájlok friss beolvasása kötelező minden átültetés előtt.
-  * Helyi futtató port: `3000` (`php -S localhost:3000`).
+  * Helyi futtató port: `3000` (`node server.js` vagy `php -S localhost:3000`).
   * Éles futtató környezet: Linux alapú PHP szerver.
   * Kis, atomáris, tesztelt lépésekben haladó fejlesztés.
 

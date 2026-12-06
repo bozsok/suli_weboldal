@@ -24,7 +24,7 @@
 }
 
 .btn-tactile:hover {
-    transform: translateY(-2px);
+    filter: brightness(0.92);
 }
 
 .btn-tactile:active {
@@ -91,11 +91,11 @@
 }
 
 .card-pop {
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: box-shadow 0.2s ease-in-out;
 }
 
 .card-pop:hover {
-    transform: scale(1.01) rotate(0.2deg);
+    box-shadow: var(--shadow-pop);
 }
 
 /* Sarok díszítő csillag matricák */
@@ -110,16 +110,32 @@
     font-variation-settings: 'FILL' 1;
 }
 
+.sticker-badge-star.star-primary {
+    color: var(--color-primary-container);
+}
+
+.sticker-badge-star.star-secondary {
+    color: var(--color-secondary-container);
+}
+
+.icon-filled {
+    font-variation-settings: 'FILL' 1;
+}
+
+.icon-primary {
+    color: var(--color-primary);
+}
+
 /* ==========================================================================
    3. Felső Rögzített Kapszulák (Source/főoldal/code.html PONTOS másolata)
    ========================================================================== */
 .ribbon-capsules-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md); /* gap-md (24px) */
-    margin-bottom: var(--space-lg); /* pb-lg (48px) */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
     position: sticky;
-    top: var(--header-height);
+    top: calc(var(--header-height) + 16px);
     background: transparent; /* Nincs semmilyen fekete téglalap! */
     padding: 0;
     z-index: 20;
@@ -128,8 +144,9 @@
 .ribbon-capsule {
     display: flex;
     align-items: center;
-    gap: var(--space-md); /* gap-md (24px) */
-    padding: 24px; /* p-6 */
+    gap: 12px;
+    padding: 14px 16px;
+    min-width: 0;
     border-radius: var(--radius-xl); /* rounded-xl = 3rem (48px) PONTOSAN! */
     border-bottom: 4px solid;
     cursor: pointer;
@@ -137,8 +154,8 @@
 }
 
 .ribbon-capsule-icon {
-    width: 48px; /* w-12 */
-    height: 48px; /* h-12 */
+    width: 42px;
+    height: 42px;
     border-radius: var(--radius-md); /* rounded-2xl a forrásban = 1rem (16px) */
     display: flex;
     align-items: center;
@@ -147,30 +164,42 @@
 }
 
 .ribbon-capsule-icon .material-symbols-outlined {
-    font-size: 32px; /* text-[32px] */
+    font-size: 24px;
+}
+
+.ribbon-capsule-content {
+    min-width: 0;
+    flex: 1;
 }
 
 .ribbon-capsule-title {
-    font-size: var(--font-size-label-md); /* font-label-md text-label-md */
+    font-size: 15px;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .ribbon-capsule-subtitle {
-    font-size: var(--font-size-label-sm); /* text-label-sm */
-    line-height: 1.2;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* 1. Kapszula: Papírgyűjtés (Naptár)
    Forrás: bg-tertiary-container/40 border-b-4 border-tertiary/20 hover:bg-tertiary-container */
 .capsule-calendar {
-    background-color: rgba(179, 237, 93, 0.4);
+    background-color: #dff5bc;
     border-bottom-color: rgba(68, 105, 0, 0.2);
     color: var(--color-on-tertiary-container);
 }
 
 .capsule-calendar:hover {
-    background-color: var(--color-tertiary-container);
+    background-color: #c7ef88;
+    border-bottom-color: var(--color-tertiary);
 }
 
 .capsule-calendar .ribbon-capsule-icon {
@@ -187,12 +216,13 @@
 }
 
 [data-theme="dark"] .capsule-calendar {
-    background-color: rgba(179, 237, 93, 0.2);
-    border-bottom-color: rgba(179, 237, 93, 0.4);
+    background-color: #273813;
+    border-bottom-color: #4a6820;
 }
 
 [data-theme="dark"] .capsule-calendar:hover {
-    background-color: rgba(179, 237, 93, 0.35);
+    background-color: #39551b;
+    border-bottom-color: #77ab33;
 }
 
 [data-theme="dark"] .capsule-calendar .ribbon-capsule-icon {
@@ -217,7 +247,8 @@
 }
 
 .capsule-menu:hover {
-    transform: scale(1.02);
+    background-color: #9fe242;
+    border-bottom-color: var(--color-tertiary);
 }
 
 .capsule-menu .ribbon-capsule-icon {
@@ -234,8 +265,13 @@
 }
 
 [data-theme="dark"] .capsule-menu {
-    background-color: rgba(179, 237, 93, 0.3);
-    border-bottom-color: rgba(179, 237, 93, 0.5);
+    background-color: #304716;
+    border-bottom-color: #5a7f26;
+}
+
+[data-theme="dark"] .capsule-menu:hover {
+    background-color: #41611e;
+    border-bottom-color: #8cc43d;
 }
 
 [data-theme="dark"] .capsule-menu .ribbon-capsule-icon {
@@ -254,13 +290,14 @@
 /* 3. Kapszula: Ovis program (Eredetileg Event: Alkotótábor)
    Forrás: bg-secondary-container/20 border-b-4 border-secondary/20 hover:bg-secondary-container/40 */
 .capsule-preschool {
-    background-color: rgba(117, 191, 254, 0.2);
+    background-color: #e0edf6;
     border-bottom-color: rgba(0, 99, 152, 0.2);
     color: var(--color-on-secondary-container);
 }
 
 .capsule-preschool:hover {
-    background-color: rgba(117, 191, 254, 0.4);
+    background-color: #b8dcf8;
+    border-bottom-color: var(--color-secondary);
 }
 
 .capsule-preschool .ribbon-capsule-icon {
@@ -277,12 +314,13 @@
 }
 
 [data-theme="dark"] .capsule-preschool {
-    background-color: rgba(117, 191, 254, 0.2);
-    border-bottom-color: rgba(117, 191, 254, 0.4);
+    background-color: #162d40;
+    border-bottom-color: #285478;
 }
 
 [data-theme="dark"] .capsule-preschool:hover {
-    background-color: rgba(117, 191, 254, 0.35);
+    background-color: #214563;
+    border-bottom-color: #5ca2d6;
 }
 
 [data-theme="dark"] .capsule-preschool .ribbon-capsule-icon {
@@ -306,6 +344,73 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);
+}
+
+.news-feed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.news-feed-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.news-card-avatar.avatar-tertiary {
+    background-color: var(--color-tertiary-container);
+    color: var(--color-tertiary);
+}
+
+.news-card-action {
+    margin-top: 12px;
+}
+
+.news-card-doc {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.news-card-doc-icon {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-error-container);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-error);
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-3deg);
+}
+
+.news-card-doc-icon .material-symbols-outlined {
+    font-size: 48px;
+}
+
+.news-card-doc-info {
+    flex-grow: 1;
+    min-width: 200px;
+}
+
+.news-card-doc-title {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.news-card-doc-meta {
+    color: var(--color-on-surface-variant);
+    margin: 0;
+}
+
+.question-icon-wrap .material-symbols-outlined {
+    font-size: 32px;
 }
 
 .news-card {
@@ -401,12 +506,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 1s ease-in-out;
-}
-
-.news-card:hover .news-card-media img,
-.news-card:hover .news-card-media-bg {
-    transform: scale(1.05);
 }
 
 /* Hír tartalmi rész
@@ -509,18 +608,35 @@
 .quick-widget-card {
     background-color: #ffffff;
     border-radius: var(--radius-xl); /* rounded-xl = 3rem (48px) PONTOSAN! */
-    padding: 24px; /* p-6 */
+    padding: 14px 16px;
+    min-width: 0;
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: 12px;
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
     box-shadow: var(--shadow-card);
 }
 
-.quick-widget-card:hover {
-    transform: scale(1.02);
+.quick-widget-card.border-primary:hover {
+    background-color: #fff8db;
+    border-color: var(--color-primary);
+}
+
+.quick-widget-card.border-secondary:hover {
+    background-color: #e8f4fd;
+    border-color: var(--color-secondary);
+}
+
+.quick-widget-card.border-tertiary:hover {
+    background-color: #effae0;
+    border-color: var(--color-tertiary);
+}
+
+.quick-widget-card.border-primary-light:hover {
+    background-color: #fff8db;
+    border-color: var(--color-primary);
 }
 
 /* 1. Kártya: KRÉTA bejelentkezés (border-4 border-primary-container) */
@@ -544,8 +660,8 @@
 }
 
 .quick-widget-icon {
-    width: 48px; /* w-12 */
-    height: 48px; /* h-12 */
+    width: 42px;
+    height: 42px;
     border-radius: var(--radius-full);
     display: flex;
     align-items: center;
@@ -569,8 +685,12 @@
 }
 
 .quick-widget-text {
-    font-size: var(--font-size-label-md);
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .quick-widget-text.text-primary {
@@ -600,6 +720,22 @@
 
 [data-theme="dark"] .quick-widget-card.border-primary-light {
     border-color: rgba(255, 217, 61, 0.35);
+}
+
+[data-theme="dark"] .quick-widget-card.border-primary:hover,
+[data-theme="dark"] .quick-widget-card.border-primary-light:hover {
+    background-color: #363014;
+    border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .quick-widget-card.border-secondary:hover {
+    background-color: #162d40;
+    border-color: var(--color-secondary);
+}
+
+[data-theme="dark"] .quick-widget-card.border-tertiary:hover {
+    background-color: #273813;
+    border-color: var(--color-tertiary);
 }
 
 [data-theme="dark"] .quick-widget-icon.icon-primary {
@@ -659,6 +795,7 @@
     left: 0;
     right: 0;
     bottom: 0;
+    overscroll-behavior: contain;
     background-color: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(8px);
     display: flex;
@@ -723,11 +860,54 @@
 .modal-close-btn:hover {
     background-color: var(--color-error-container);
     color: var(--color-error);
-    transform: scale(1.1);
 }
 
 .modal-body {
     padding: var(--space-lg);
+}
+
+.calendar-events-box {
+    background-color: var(--color-surface-container);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin: 16px 0;
+}
+
+.calendar-events-title {
+    color: var(--color-tertiary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-events-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.calendar-event-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px dashed var(--color-outline-variant);
+    padding-bottom: 8px;
+}
+
+.calendar-event-item:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
 }
 
 /* ==========================================================================
@@ -755,9 +935,98 @@
     color: #ffffff;
 }
 
-/* Reszponzív kapszulák */
+/* ==========================================================================
+   9. Vissza az oldal tetejére gomb (.scroll-top-btn)
+   ========================================================================== */
+.scroll-top-btn {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary-container);
+    color: var(--color-primary);
+    border: 3px solid var(--color-primary);
+    box-shadow: var(--shadow-tactile);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(16px);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color var(--transition-fast);
+}
+
+.scroll-top-btn .material-symbols-outlined {
+    font-size: 26px;
+}
+
+.scroll-top-btn.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-top-btn.is-visible:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.scroll-top-btn.is-visible:active {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-tactile-active);
+}
+
+[data-theme="dark"] .scroll-top-btn {
+    background-color: var(--color-primary-container);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .scroll-top-btn.is-visible:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+/* Reszponzív komponens szabályok */
 @media (max-width: 768px) {
     .ribbon-capsules-grid {
+        position: static;
         grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+    .news-card {
+        border-radius: var(--radius-lg);
+    }
+    .news-card-header {
+        padding: 16px 20px;
+    }
+    .news-card-media {
+        height: 240px;
+        width: calc(100% - 24px);
+        margin: 8px 12px;
+        border-radius: var(--radius-md);
+    }
+    .news-card-body {
+        padding: 20px;
+    }
+    .question-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .btn-tactile {
+        padding: 12px 24px;
+    }
+    .scroll-top-btn {
+        right: 16px;
+        bottom: 16px;
+        width: 46px;
+        height: 46px;
     }
 }

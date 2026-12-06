@@ -61,17 +61,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const openCalendarBtns = document.querySelectorAll('.js-open-calendar');
     const closeCalendarBtns = document.querySelectorAll('.js-close-modal');
 
+    let modalCloseTimer = null;
+
+    function lockBodyScroll() {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
+        document.body.classList.add('is-scroll-locked');
+    }
+
+    function unlockBodyScroll() {
+        document.body.classList.remove('is-scroll-locked');
+        document.documentElement.style.removeProperty('--scrollbar-width');
+    }
+
     function openModal() {
         if (calendarModal) {
+            if (modalCloseTimer) {
+                clearTimeout(modalCloseTimer);
+                modalCloseTimer = null;
+            }
+            lockBodyScroll();
             calendarModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
         }
     }
 
     function closeModal() {
         if (calendarModal) {
             calendarModal.classList.remove('active');
-            document.body.style.overflow = '';
+            modalCloseTimer = setTimeout(() => {
+                unlockBodyScroll();
+                modalCloseTimer = null;
+            }, 250);
         }
     }
 
@@ -104,16 +124,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // -------------------------------------------------------------
-    // 4. Fejléc árnyék gördítéskor
+    // 4. Mobil fiókmenü (Drawer) nyitása és bezárása
+    // -------------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.querySelector('.app-sidebar');
+    const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
+
+    function closeMobileMenu() {
+        if (sidebar) sidebar.classList.remove('is-open');
+        if (mobileBackdrop) mobileBackdrop.classList.remove('is-open');
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        unlockBodyScroll();
+    }
+
+    if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = sidebar.classList.toggle('is-open');
+            if (mobileBackdrop) mobileBackdrop.classList.toggle('is-open', isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (isOpen) {
+                lockBodyScroll();
+            } else {
+                unlockBodyScroll();
+            }
+        });
+    }
+
+    if (mobileBackdrop) {
+        mobileBackdrop.addEventListener('click', closeMobileMenu);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar && sidebar.classList.contains('is-open')) {
+            closeMobileMenu();
+        }
+    });
+
+    // -------------------------------------------------------------
+    // 5. Fejléc árnyék & Vissza a tetejére gomb gördítéskor
     // -------------------------------------------------------------
     const header = document.querySelector('.app-header');
-    if (header) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
-            } else {
-                header.style.boxShadow = 'none';
-            }
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    const SCROLL_TOP_THRESHOLD = 300;
+
+    function handleScroll() {
+        const scrollY = window.scrollY;
+
+        if (header) {
+            header.classList.toggle('is-scrolled', scrollY > 20);
+        }
+
+        if (scrollTopBtn) {
+            scrollTopBtn.classList.toggle('is-visible', scrollY > SCROLL_TOP_THRESHOLD);
+        }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
     }
 });

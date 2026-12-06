@@ -46,17 +46,34 @@ function renderPhpTemplate(filePath, scope = {}) {
     const rendered = code.replace(/<\?php([\s\S]*?)\?>/g, (match, phpBlock) => {
         let blockOutput = '';
 
-        // 1. Változó hozzárendelések: $nev = 'ertek';
-        const assignRegex = /\$([a-zA-Z0-9_]+)\s*=\s*(?:'([^']*)'|"([^"]*)"|([^;]+));/g;
-        let assignMatch;
-        while ((assignMatch = assignRegex.exec(phpBlock)) !== null) {
-            const varName = assignMatch[1];
-            let val = assignMatch[2] !== undefined ? assignMatch[2] : (assignMatch[3] !== undefined ? assignMatch[3] : assignMatch[4].trim());
-            if (val.includes('??')) {
-                const parts = val.split('??').map(p => p.trim().replace(/['"]/g, ''));
-                val = scope[varName] !== undefined ? scope[varName] : parts[1];
+        // 1. Változó hozzárendelések: $nev = 'ertek'; (figyelve az if (!isset(...)) és === elkerülésére)
+        const lines = phpBlock.split(/\r?\n/);
+        let insideIssetGuard = false;
+        let guardedVar = null;
+
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            const issetMatch = line.match(/^if\s*\(\s*!isset\(\s*\$([a-zA-Z0-9_]+)\s*\)\s*\)/);
+            if (issetMatch) {
+                insideIssetGuard = true;
+                guardedVar = issetMatch[1];
+                continue;
             }
-            scope[varName] = val;
+            if (insideIssetGuard && line === '}') {
+                insideIssetGuard = false;
+                guardedVar = null;
+                continue;
+            }
+
+            const assignMatch = line.match(/^\$([a-zA-Z0-9_]+)\s*=(?!=)\s*(?:'([^']*)'|"([^"]*)"|([^;]+));/);
+            if (assignMatch) {
+                const varName = assignMatch[1];
+                if (insideIssetGuard && varName === guardedVar && scope[varName] !== undefined) {
+                    continue;
+                }
+                let val = assignMatch[2] !== undefined ? assignMatch[2] : (assignMatch[3] !== undefined ? assignMatch[3] : assignMatch[4].trim());
+                scope[varName] = val;
+            }
         }
 
         // 2. Utasítások feldolgozása sorban (include és echo)

@@ -20,9 +20,9 @@ include 'includes/sidebar.php';
             <div class="ribbon-capsule-icon">
                 <span class="material-symbols-outlined">calendar_month</span>
             </div>
-            <div>
+            <div class="ribbon-capsule-content">
                 <div class="ribbon-capsule-title">Papírgyűjtés</div>
-                <div class="ribbon-capsule-subtitle">Szept. 15. 08:00 (Naptár)</div>
+                <div class="ribbon-capsule-subtitle">Szept. 15. • 08:00</div>
             </div>
         </div>
 
@@ -31,9 +31,9 @@ include 'includes/sidebar.php';
             <div class="ribbon-capsule-icon">
                 <span class="material-symbols-outlined">restaurant</span>
             </div>
-            <div>
+            <div class="ribbon-capsule-content">
                 <div class="ribbon-capsule-title">Mai Ebédmenü</div>
-                <div class="ribbon-capsule-subtitle">Bakonyi sertésszelet</div>
+                <div class="ribbon-capsule-subtitle">Bakonyi szelet</div>
             </div>
         </a>
 
@@ -42,7 +42,7 @@ include 'includes/sidebar.php';
             <div class="ribbon-capsule-icon">
                 <span class="material-symbols-outlined">child_care</span>
             </div>
-            <div>
+            <div class="ribbon-capsule-content">
                 <div class="ribbon-capsule-title">Ovis program</div>
                 <div class="ribbon-capsule-subtitle">Keddenként 16:30</div>
             </div>
@@ -51,16 +51,16 @@ include 'includes/sidebar.php';
 
     <!-- Hírek szekció -->
     <section class="news-feed">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-            <h2 style="display: flex; align-items: center; gap: 8px;">
+        <div class="news-feed-header">
+            <h2 class="news-feed-title">
                 Friss Híreink
-                <span class="material-symbols-outlined" style="color: var(--color-primary); font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                <span class="material-symbols-outlined icon-primary icon-filled">auto_awesome</span>
             </h2>
         </div>
 
         <!-- 1. Hír: Szalagavató és Bál (Zsuzsi 7. és 8. pontja: feltöltő megjelölve, Facebook-szerű kibontás) -->
         <article class="news-card sticker-card card-pop">
-            <span class="material-symbols-outlined sticker-badge-star" style="color: var(--color-primary-container);">star</span>
+            <span class="material-symbols-outlined sticker-badge-star star-primary">star</span>
             
             <div class="news-card-header">
                 <div class="news-card-avatar">
@@ -94,7 +94,7 @@ include 'includes/sidebar.php';
                     </p>
                 </div>
 
-                <button type="button" class="btn-tactile btn-secondary js-expand-card" style="margin-top: 12px;">
+                <button type="button" class="btn-tactile btn-secondary js-expand-card news-card-action">
                     <span class="btn-label">Esemény részletei</span>
                     <span class="material-symbols-outlined">arrow_forward</span>
                 </button>
@@ -103,10 +103,10 @@ include 'includes/sidebar.php';
 
         <!-- 2. Hír: Természettudományi Munkaközösség -->
         <article class="news-card border-secondary sticker-card card-pop">
-            <span class="material-symbols-outlined sticker-badge-star" style="color: var(--color-secondary-container);">star</span>
+            <span class="material-symbols-outlined sticker-badge-star star-secondary">star</span>
             
             <div class="news-card-header">
-                <div class="news-card-avatar" style="background-color: var(--color-tertiary-container); color: var(--color-tertiary);">
+                <div class="news-card-avatar avatar-tertiary">
                     <span class="material-symbols-outlined">science</span>
                 </div>
                 <div>
@@ -131,7 +131,7 @@ include 'includes/sidebar.php';
                     </p>
                 </div>
 
-                <button type="button" class="btn-tactile btn-tertiary js-expand-card" style="margin-top: 12px;">
+                <button type="button" class="btn-tactile btn-tertiary js-expand-card news-card-action">
                     <span class="btn-label">Esemény részletei</span>
                     <span class="material-symbols-outlined">arrow_forward</span>
                 </button>
@@ -139,13 +139,13 @@ include 'includes/sidebar.php';
         </article>
 
         <!-- 3. Hír: Tanév rendje letölthető dokumentum -->
-        <article class="news-card border-tertiary sticker-card card-pop" style="padding: 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
-            <div style="width: 80px; height: 80px; background-color: var(--color-error-container); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-error); flex-shrink: 0; box-shadow: var(--shadow-sm); transform: rotate(-3deg);">
-                <span class="material-symbols-outlined" style="font-size: 48px;">picture_as_pdf</span>
+        <article class="news-card border-tertiary sticker-card card-pop news-card-doc">
+            <div class="news-card-doc-icon">
+                <span class="material-symbols-outlined">picture_as_pdf</span>
             </div>
-            <div style="flex-grow: 1; min-width: 200px;">
-                <h3 style="font-size: 22px; margin-bottom: 4px;">Tanév rendje és fontos időpontok</h3>
-                <p style="color: var(--color-on-surface-variant); margin: 0;">2024/2025-ös tanév • PDF dokumentum (1.2 MB)</p>
+            <div class="news-card-doc-info">
+                <h3 class="news-card-doc-title">Tanév rendje és fontos időpontok</h3>
+                <p class="news-card-doc-meta">2024/2025-ös tanév • PDF dokumentum (1.2 MB)</p>
             </div>
             <a href="tudastar/tanev-rendje.php" class="btn-tactile btn-tertiary">
                 <span class="material-symbols-outlined">download</span>
@@ -156,7 +156,7 @@ include 'includes/sidebar.php';
         <!-- A Hét Kérdése (Zsuzsi 11. pontja) -->
         <div class="question-card sticker-card">
             <div class="question-icon-wrap">
-                <span class="material-symbols-outlined" style="font-size: 32px;">psychology</span>
+                <span class="material-symbols-outlined">psychology</span>
             </div>
             <div class="question-content">
                 <h4>Hét kérdése! 💡</h4>
