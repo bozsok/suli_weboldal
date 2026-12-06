@@ -14,7 +14,7 @@ if (!isset($base_url)) {
         <div class="footer-container">
             <div class="footer-info">
                 <h2>Nagykőrösi Petőfi Sándor Általános Iskola</h2>
-                <p>2750 Nagykőrös, Hősök tere 1. | Telefon: +36-53/350-058 | E-mail: titkarsag@petofi-nagykoros.hu</p>
+                <p>2750 Nagykőrös, Vadas utca 4. | Telefon: +36 30 752-3046 | E-mail: petofisandor.nagykoros@cegleditk.hu</p>
                 <p class="footer-copyright">© <?php echo date('Y'); ?> Nagykőrösi Petőfi Sándor Általános Iskola. Minden jog fenntartva.</p>
             </div>
             <div class="footer-links">
@@ -33,7 +33,7 @@ if (!isset($base_url)) {
             <div class="modal-header">
                 <h3 id="modal-calendar-title">
                     <span class="material-symbols-outlined">calendar_month</span>
-                    Iskolai Eseménynaptár
+                    Iskolai eseménynaptár
                 </h3>
                 <button type="button" class="modal-close-btn js-close-modal" aria-label="Ablak bezárása">
                     <span class="material-symbols-outlined">close</span>
@@ -49,20 +49,20 @@ if (!isset($base_url)) {
                     </h4>
                     <ul class="calendar-events-list">
                         <li class="calendar-event-item">
-                            <strong>Papírgyűjtés (Őszi akció)</strong>
-                            <span>2024. szept. 15. 08:00</span>
+                            <strong>Papírgyűjtés (őszi akció)</strong>
+                            <span>2026. szept. 15. 08:00</span>
                         </li>
                         <li class="calendar-event-item">
-                            <strong>Ismerkedj velünk keddenként (Ovis program)</strong>
+                            <strong>Ismerkedj velünk keddenként! (ovis program)</strong>
                             <span>Minden kedden 16:30</span>
                         </li>
                         <li class="calendar-event-item">
                             <strong>Őszi szünet kezdete</strong>
-                            <span>2024. okt. 28.</span>
+                            <span>2026. okt. 28.</span>
                         </li>
                         <li class="calendar-event-item">
-                            <strong>Szalagavató és Iskolai Bál</strong>
-                            <span>2024. nov. 15. 17:00</span>
+                            <strong>Szalagavató és iskolai bál</strong>
+                            <span>2026. nov. 15. 17:00</span>
                         </li>
                     </ul>
                 </div>
@@ -72,10 +72,31 @@ if (!isset($base_url)) {
                         <span class="material-symbols-outlined">menu_book</span>
                         Teljes tanév rendje
                     </a>
-                    <button type="button" class="btn-tactile btn-tertiary" onclick="alert('Naptár importálás (iCal/Google Naptár fájl) hamarosan elérhető!');">
+                    <button type="button" class="btn-tactile btn-tertiary js-info-modal-trigger" data-modal-title="Naptár importálása (.ics)" data-modal-message="A naptár importálása (iCal / Google Naptár fájl) hamarosan elérhető lesz!">
                         <span class="material-symbols-outlined">download</span>
                         Naptár importálása (.ics)
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Központi Értesítő Modal (natív alert() helyett) -->
+    <div class="modal-overlay modal-layer-top" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+        <div class="modal-dialog sticker-card">
+            <div class="modal-header">
+                <h3 id="info-modal-title">
+                    <span class="material-symbols-outlined">info</span>
+                    <span id="info-modal-title-text">Tájékoztatás</span>
+                </h3>
+                <button type="button" class="modal-close-btn js-close-info-modal" aria-label="Ablak bezárása">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="info-modal-message"></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-tactile btn-primary js-close-info-modal">Rendben</button>
                 </div>
             </div>
         </div>
@@ -98,6 +119,31 @@ if (!isset($base_url)) {
                 <button type="button" class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Következő kép">
                     <span class="material-symbols-outlined">chevron_right</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kijelentkezés Megerősítése Modal -->
+    <div class="modal-overlay" id="logout-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logout-confirm-title">
+        <div class="modal-dialog sticker-card">
+            <div class="modal-header">
+                <h3 id="logout-confirm-title">
+                    <span class="material-symbols-outlined">logout</span>
+                    Kijelentkezés megerősítése
+                </h3>
+                <button type="button" class="modal-close-btn js-close-logout-modal" aria-label="Bezárás">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Biztosan ki szeretnél jelentkezni az adminisztrációs felületről?</p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-tactile btn-outline js-close-logout-modal">Mégse</button>
+                    <button type="button" class="btn-tactile btn-danger" id="btn-confirm-logout">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span>Kijelentkezés</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>

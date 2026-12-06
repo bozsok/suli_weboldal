@@ -56,7 +56,7 @@ $base_url = '../';
             </form>
 
             <div class="login-demo-note">
-                Fejlesztői mód: a gombra kattintva azonnal beléphetsz az adminisztrációs irányítópultra. Az éles PHP session hitelesítés a szerverre költözéskor aktiválható.
+                Fejlesztői mód: a gombra kattintva azonnal beléphetsz az adminisztrációs irányítópultra. Az éles PHP munkamenet-hitelesítés a szerverre költözéskor aktiválható.
             </div>
 
             <a href="../index.php" class="login-back-link">

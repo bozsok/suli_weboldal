@@ -59,17 +59,66 @@ document.addEventListener('DOMContentLoaded', () => {
         if (authBtn && authBtn.dataset.adminHref) {
             authBtn.setAttribute('href', authBtn.dataset.adminHref);
             if (authIcon) authIcon.textContent = 'admin_panel_settings';
-            if (authLabel) authLabel.textContent = 'Admin felület';
+            if (authLabel) authLabel.textContent = 'Adminisztrációs felület';
         }
+    }
+
+    const logoutModal = document.getElementById('logout-confirm-modal');
+    const btnConfirmLogout = document.getElementById('btn-confirm-logout');
+    let pendingLogoutRedirect = 'index.php';
+
+    function openLogoutModal(redirectUrl) {
+        pendingLogoutRedirect = redirectUrl || 'index.php';
+        if (!logoutModal) {
+            sessionStorage.removeItem(SESSION_KEY);
+            window.location.href = pendingLogoutRedirect;
+            return;
+        }
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
+        document.body.classList.add('is-scroll-locked');
+        logoutModal.classList.add('active');
+    }
+
+    function closeLogoutModal() {
+        if (!logoutModal || !logoutModal.classList.contains('active')) return;
+        logoutModal.classList.remove('active');
+        setTimeout(() => {
+            if (!document.querySelector('.modal-overlay.active')) {
+                document.body.classList.remove('is-scroll-locked');
+                document.documentElement.style.removeProperty('--scrollbar-width');
+            }
+        }, 250);
     }
 
     document.querySelectorAll('.js-admin-logout').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            sessionStorage.removeItem(SESSION_KEY);
-            const redirectUrl = btn.dataset.redirect || 'index.php';
-            window.location.href = redirectUrl;
+            openLogoutModal(btn.dataset.redirect || 'index.php');
         });
+    });
+
+    if (btnConfirmLogout) {
+        btnConfirmLogout.addEventListener('click', () => {
+            sessionStorage.removeItem(SESSION_KEY);
+            window.location.href = pendingLogoutRedirect;
+        });
+    }
+
+    document.querySelectorAll('.js-close-logout-modal').forEach(btn => {
+        btn.addEventListener('click', closeLogoutModal);
+    });
+
+    if (logoutModal) {
+        logoutModal.addEventListener('click', (e) => {
+            if (e.target === logoutModal) closeLogoutModal();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && logoutModal && logoutModal.classList.contains('active')) {
+            closeLogoutModal();
+        }
     });
 
     // -------------------------------------------------------------
@@ -207,8 +256,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 dynamicFeed.innerHTML = published.map(item => {
-                    const accentClass = item.accent === 'secondary' ? 'border-secondary' : (item.accent === 'tertiary' ? 'border-tertiary' : '');
-                    const starClass = item.accent === 'secondary' ? 'star-secondary' : 'star-primary';
+                    const accentClass = item.accent && item.accent !== 'primary' ? `border-${item.accent}` : '';
+                    const starClass = `star-${item.accent || 'primary'}`;
                     const avatarClass = item.accent === 'secondary' ? 'avatar-tertiary' : '';
                     const btnClass = item.accent === 'tertiary' ? 'btn-tertiary' : 'btn-secondary';
                     const summaryHtml = formatRichText(item.summary);
@@ -227,15 +276,29 @@ document.addEventListener('DOMContentLoaded', () => {
                     `;
 
                     const galleryList = Array.isArray(item.gallery) ? item.gallery.filter(Boolean) : [];
+                    const attachmentsList = Array.isArray(item.attachments) ? item.attachments.filter(a => a && a.label && a.url) : [];
                     const lbGroup = escapeHtml(item.id || 'news');
+                    const hasCoverLink = Boolean(item.imageLink);
 
                     const galleryHtml = galleryList.length > 0 ? `
                         <div class="news-card-gallery">
                             ${galleryList.map((gSrc, idx) => `
-                                <button type="button" class="news-card-gallery-thumb" data-lightbox-group="${lbGroup}" data-lightbox-src="${escapeHtml(gSrc)}" data-lightbox-index="${(item.template !== 'E' && item.image) ? idx + 1 : idx}" aria-label="Kép nagyítása">
+                                <button type="button" class="news-card-gallery-thumb" data-lightbox-group="${lbGroup}" data-lightbox-src="${escapeHtml(gSrc)}" data-lightbox-index="${(item.template !== 'E' && item.image && !hasCoverLink) ? idx + 1 : idx}" aria-label="Kép nagyítása">
                                     <img src="${escapeHtml(gSrc)}" alt="${escapeHtml(item.title)} – fotó ${idx + 2}">
                                 </button>
                             `).join('')}
+                        </div>
+                    ` : '';
+
+                    const attachmentsHtml = attachmentsList.length > 0 ? `
+                        <div class="news-card-attachments">
+                            ${attachmentsList.map(att => {
+                                const icon = att.isPdf ? 'picture_as_pdf' : (att.mode === 'download' ? 'download' : 'open_in_new');
+                                const linkAttrs = att.mode === 'download'
+                                    ? ' download'
+                                    : ' target="_blank" rel="noopener noreferrer"';
+                                return `<a href="${escapeHtml(att.url)}" class="news-attachment-btn"${linkAttrs}><span class="material-symbols-outlined">${icon}</span><span>${escapeHtml(att.label)}</span></a>`;
+                            }).join('')}
                         </div>
                     ` : '';
 
@@ -243,12 +306,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="news-card-extra">
                             ${detailsHtml ? `<div class="news-card-text">${detailsHtml}</div>` : ''}
                             ${galleryHtml}
+                            ${attachmentsHtml}
                         </div>
                         <button type="button" class="btn-tactile ${btnClass} js-expand-card news-card-action">
                             <span class="btn-label">Esemény részletei</span>
                             <span class="material-symbols-outlined">arrow_forward</span>
                         </button>
-                    ` : '';
+                    ` : attachmentsHtml;
 
                     const textHtml = `
                         <h3 class="news-card-title">${escapeHtml(item.title)}</h3>
@@ -261,6 +325,22 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span class="material-symbols-outlined">edit</span>
                         </a>
                     ` : '';
+
+                    const isCoverPdf = hasCoverLink && item.imageLink.toLowerCase().endsWith('.pdf');
+                    const coverBadgeHtml = hasCoverLink ? `
+                        <span class="news-media-link-badge">
+                            <span class="material-symbols-outlined">${isCoverPdf ? 'picture_as_pdf' : 'open_in_new'}</span>
+                            <span>${isCoverPdf ? 'PDF megnyitása' : 'Megnyitás'}</span>
+                        </span>
+                    ` : '';
+
+                    const buildMediaHtml = (mediaClass) => {
+                        if (!item.image) return '';
+                        if (hasCoverLink) {
+                            return `<a href="${escapeHtml(item.imageLink)}" target="_blank" rel="noopener noreferrer" class="${mediaClass} is-clickable has-link" title="${isCoverPdf ? 'PDF megnyitása új lapon' : 'Hivatkozás megnyitása új lapon'}"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">${coverBadgeHtml}</a>`;
+                        }
+                        return `<div class="${mediaClass} is-clickable" data-lightbox-group="${lbGroup}" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-index="0"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"></div>`;
+                    };
 
                     if (item.template === 'E') {
                         return `
@@ -280,14 +360,14 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span class="material-symbols-outlined sticker-badge-star ${starClass}">star</span>
                                 ${headerHtml}
                                 <div class="news-card-body">${textHtml}</div>
-                                ${item.image ? `<div class="news-card-media is-clickable" data-lightbox-group="${lbGroup}" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-index="0"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"></div>` : ''}
+                                ${buildMediaHtml('news-card-media')}
                             </article>
                         `;
                     }
 
                     if ((item.template === 'B' || item.template === 'C') && item.image) {
                         const splitClass = item.template === 'C' ? 'news-card-split split-left-img' : 'news-card-split';
-                        const mediaBlock = `<div class="news-card-split-media is-clickable" data-lightbox-group="${lbGroup}" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-index="0"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"></div>`;
+                        const mediaBlock = buildMediaHtml('news-card-split-media');
                         const bodyBlock = `<div class="news-card-split-body">${textHtml}</div>`;
                         return `
                             <article class="news-card ${accentClass} sticker-card card-pop">
@@ -306,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             ${editBtnHtml}
                             <span class="material-symbols-outlined sticker-badge-star ${starClass}">star</span>
                             ${headerHtml}
-                            ${item.image ? `<div class="news-card-media is-clickable" data-lightbox-group="${lbGroup}" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-index="0"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"></div>` : ''}
+                            ${buildMediaHtml('news-card-media')}
                             <div class="news-card-body">${textHtml}</div>
                         </article>
                     `;
@@ -478,6 +558,54 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'ArrowRight' && lbImages.length > 1) {
             lbIndex = (lbIndex + 1) % lbImages.length;
             updateLightboxView();
+        }
+    });
+
+    // -------------------------------------------------------------
+    // 3/c. Központi Értesítő Modal (natív alert() helyett)
+    // -------------------------------------------------------------
+    const infoModal = document.getElementById('info-modal');
+    const infoModalTitle = document.getElementById('info-modal-title-text');
+    const infoModalMsg = document.getElementById('info-modal-message');
+
+    function openInfoModal(title, message) {
+        if (!infoModal) return;
+        if (infoModalTitle) infoModalTitle.textContent = title || 'Tájékoztatás';
+        if (infoModalMsg) infoModalMsg.textContent = message || '';
+        lockBodyScroll();
+        infoModal.classList.add('active');
+    }
+
+    function closeInfoModal() {
+        if (!infoModal || !infoModal.classList.contains('active')) return;
+        infoModal.classList.remove('active');
+        setTimeout(() => {
+            if (!document.querySelector('.modal-overlay.active')) {
+                unlockBodyScroll();
+            }
+        }, 250);
+    }
+
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.js-info-modal-trigger');
+        if (!trigger) return;
+        e.preventDefault();
+        openInfoModal(trigger.dataset.modalTitle, trigger.dataset.modalMessage);
+    });
+
+    document.querySelectorAll('.js-close-info-modal').forEach(btn => {
+        btn.addEventListener('click', closeInfoModal);
+    });
+
+    if (infoModal) {
+        infoModal.addEventListener('click', (e) => {
+            if (e.target === infoModal) closeInfoModal();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && infoModal && infoModal.classList.contains('active')) {
+            closeInfoModal();
         }
     });
 

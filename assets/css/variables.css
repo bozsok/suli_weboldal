@@ -107,7 +107,7 @@
     --space-xl: 80px;
     --margin-mobile: 16px;
     --margin-desktop: 64px;
-    --header-height: 96px; /* 6rem */
+    --header-height: 68px; /* Karcsúbb, kompakt felső fejléc */
     --max-content-width: 1920px;
     --sidebar-width: 288px;
 

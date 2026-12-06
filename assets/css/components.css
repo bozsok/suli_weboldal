@@ -118,6 +118,22 @@
     color: var(--color-secondary-container);
 }
 
+.sticker-badge-star.star-tertiary {
+    color: var(--color-tertiary-container);
+}
+
+.sticker-badge-star.star-alert {
+    color: #f87171;
+}
+
+.sticker-badge-star.star-warning {
+    color: #fb923c;
+}
+
+.sticker-badge-star.star-creative {
+    color: #c084fc;
+}
+
 /* Admin gyors-szerkesztő ceruza gomb (csak bejelentkezett adminnál jelenik meg) */
 .admin-quick-edit-btn {
     position: absolute;
@@ -471,6 +487,18 @@ body.has-admin-bar .news-card .sticker-badge-star {
     border-color: var(--color-tertiary-container);
 }
 
+.news-card.border-alert {
+    border-color: #f87171;
+}
+
+.news-card.border-warning {
+    border-color: #fb923c;
+}
+
+.news-card.border-creative {
+    border-color: #c084fc;
+}
+
 [data-theme="dark"] .news-card {
     background-color: var(--color-surface-container-low);
     border-color: var(--color-primary);
@@ -482,6 +510,18 @@ body.has-admin-bar .news-card .sticker-badge-star {
 
 [data-theme="dark"] .news-card.border-tertiary {
     border-color: var(--color-tertiary-container);
+}
+
+[data-theme="dark"] .news-card.border-alert {
+    border-color: #ef6c6c;
+}
+
+[data-theme="dark"] .news-card.border-warning {
+    border-color: #f59e42;
+}
+
+[data-theme="dark"] .news-card.border-creative {
+    border-color: #b784f5;
 }
 
 /* Hírkártya fejléc
@@ -532,12 +572,13 @@ body.has-admin-bar .news-card .sticker-badge-star {
    Forrás: mx-4 my-2 rounded-xl border-2 border-surface-container */
 .news-card-media {
     position: relative;
-    height: 450px;
+    height: auto;
     width: calc(100% - 32px);
     margin: 8px 16px;
-    border-radius: var(--radius-xl); /* rounded-xl = 3rem (48px) */
+    border-radius: var(--radius-lg); /* 2rem (32px) – koncentrikus a 48px-es kártyával */
     overflow: hidden;
     border: 2px solid var(--color-surface-container);
+    background-color: var(--color-surface-container-low);
 }
 
 [data-theme="dark"] .news-card-media {
@@ -547,8 +588,10 @@ body.has-admin-bar .news-card .sticker-badge-star {
 .news-card-media img,
 .news-card-media-bg {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: 680px;
+    object-fit: contain;
+    display: block;
 }
 
 /* B és C Sablon: Kép és szöveg egymás mellett */
@@ -566,10 +609,11 @@ body.has-admin-bar .news-card .sticker-badge-star {
 
 .news-card-split-media {
     width: 100%;
-    height: 320px;
+    height: auto;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 2px solid var(--color-surface-container);
+    background-color: var(--color-surface-container-low);
 }
 
 [data-theme="dark"] .news-card-split-media {
@@ -578,8 +622,10 @@ body.has-admin-bar .news-card .sticker-badge-star {
 
 .news-card-split-media img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    display: block;
 }
 
 .news-card-split-body {
@@ -683,6 +729,64 @@ body.has-admin-bar .news-card .sticker-badge-star {
 .news-card-media.is-clickable,
 .news-card-split-media.is-clickable {
     cursor: pointer;
+}
+
+.news-card-media.has-link,
+.news-card-split-media.has-link {
+    position: relative;
+    display: block;
+}
+
+.news-media-link-badge {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
+}
+
+.news-media-link-badge .material-symbols-outlined {
+    font-size: 18px;
+}
+
+/* Részletes tartalom alatti egyedi hivatkozások és PDF csatolmányok */
+.news-card-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.news-attachment-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary-fixed);
+    color: var(--color-on-secondary-fixed);
+    font-size: 15px;
+    font-weight: 700;
+    border: 2px solid transparent;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.news-attachment-btn:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+}
+
+.news-attachment-btn .material-symbols-outlined {
+    font-size: 20px;
 }
 
 /* ==========================================================================
@@ -1060,7 +1164,9 @@ body.has-admin-bar .news-card .sticker-badge-star {
     width: 100%;
     max-width: 700px;
     max-height: 90vh;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     box-shadow: var(--shadow-pop);
     transform: scale(0.92);
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1076,6 +1182,7 @@ body.has-admin-bar .news-card .sticker-badge-star {
     justify-content: space-between;
     padding: var(--space-md) var(--space-lg);
     border-bottom: 2px solid var(--color-surface-container);
+    flex-shrink: 0;
 }
 
 .modal-header h3 {
@@ -1104,6 +1211,9 @@ body.has-admin-bar .news-card .sticker-badge-star {
 
 .modal-body {
     padding: var(--space-lg);
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
 .calendar-events-box {
@@ -1247,7 +1357,7 @@ body.has-admin-bar .news-card .sticker-badge-star {
         padding: 16px 20px;
     }
     .news-card-media {
-        height: 240px;
+        height: auto;
         width: calc(100% - 24px);
         margin: 8px 12px;
         border-radius: var(--radius-md);
@@ -1261,7 +1371,7 @@ body.has-admin-bar .news-card .sticker-badge-star {
         padding: 20px;
     }
     .news-card-split-media {
-        height: 240px;
+        height: auto;
     }
     .question-card {
         flex-direction: column;

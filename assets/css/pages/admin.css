@@ -812,6 +812,16 @@
     background-color: var(--color-surface-container-highest);
 }
 
+.editor-tool-btn.is-active {
+    background-color: var(--color-primary-container);
+    color: var(--color-primary);
+}
+
+[data-theme="dark"] .editor-tool-btn.is-active {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
 .editor-tool-btn .material-symbols-outlined {
     font-size: 20px;
 }
@@ -823,8 +833,14 @@
     background: transparent;
     border: none;
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.55;
     color: var(--color-on-surface);
+}
+
+.wysiwyg-editor b,
+.wysiwyg-editor strong {
+    font-weight: 700;
 }
 
 .wysiwyg-summary {
@@ -1276,8 +1292,178 @@
     max-width: 860px;
 }
 
+.modal-dialog-preview {
+    max-width: 1060px;
+    width: 100%;
+}
+
+.preview-modal-stage {
+    background-color: var(--color-background);
+    padding: 28px 40px;
+}
+
+.preview-modal-stage .news-card {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
 .modal-layer-top {
     z-index: 240;
+}
+
+.modal-actions-wrap {
+    flex-wrap: wrap;
+}
+
+/* Borítókép PDF/link művelet és csatolmány-sáv az adminban */
+.cover-link-section {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cover-link-section.is-hidden {
+    display: none;
+}
+
+.cover-link-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-on-surface);
+}
+
+.cover-link-header .material-symbols-outlined {
+    font-size: 20px;
+    color: var(--color-secondary);
+}
+
+.cover-link-desc {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.pdf-upload-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-sm-tactile {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.pdf-file-pill {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary-fixed);
+    color: var(--color-on-secondary-fixed);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pdf-file-pill.is-visible {
+    display: inline-flex;
+}
+
+.canvas-attachments-bar {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px dashed var(--color-outline-variant);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.canvas-attachments-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.canvas-attachment-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px 6px 12px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary-fixed);
+    color: var(--color-on-secondary-fixed);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.canvas-attachment-chip .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.canvas-attachment-remove {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-error-container);
+    color: var(--color-error);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.canvas-attachment-remove .material-symbols-outlined {
+    font-size: 15px;
+}
+
+.canvas-add-attachment-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    border: 2px dashed var(--color-secondary);
+    background-color: var(--color-surface-container-low);
+    color: var(--color-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color var(--transition-fast);
+}
+
+.canvas-add-attachment-btn:hover {
+    background-color: var(--color-secondary-fixed);
+}
+
+.canvas-add-attachment-btn .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.canvas-cover-link-badge {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.canvas-cover-link-badge .material-symbols-outlined {
+    font-size: 16px;
 }
 
 /* ==========================================================================

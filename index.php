@@ -3,7 +3,7 @@
  * Főoldal (index.php)
  * Nagykőrösi Petőfi Sándor Általános Iskola
  */
-$page_title = 'Petőfi Sándor Általános Iskola - Nagykőrös';
+$page_title = 'Petőfi Sándor Általános Iskola – Nagykőrös';
 $active_page = 'fooldal';
 $base_url = '';
 
@@ -32,7 +32,7 @@ include 'includes/sidebar.php';
                 <span class="material-symbols-outlined">restaurant</span>
             </div>
             <div class="ribbon-capsule-content">
-                <div class="ribbon-capsule-title">Mai Ebédmenü</div>
+                <div class="ribbon-capsule-title">Mai ebédmenü</div>
                 <div class="ribbon-capsule-subtitle">Bakonyi szelet</div>
             </div>
         </a>
@@ -53,7 +53,7 @@ include 'includes/sidebar.php';
     <section class="news-feed">
         <div class="news-feed-header">
             <h2 class="news-feed-title">
-                Friss Híreink
+                Friss híreink
                 <span class="material-symbols-outlined icon-primary icon-filled">auto_awesome</span>
             </h2>
         </div>
@@ -70,16 +70,16 @@ include 'includes/sidebar.php';
                 </div>
                 <div>
                     <div class="news-card-author">Iskolavezetőség</div>
-                    <div class="news-card-meta">2 órája • Iskolai Esemény</div>
+                    <div class="news-card-meta">2 órája • Iskolai esemény</div>
                 </div>
             </div>
 
             <div class="news-card-media">
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtUDfsAVaJdEW7DqNeDI_fQZvF6TnHOunV2m4EBqlzU5n4pcu2wzbxg2hL2ViTlFnBXHbs6CM0NQq7XCgrqNr5XZcPzLsJTbCniH-mct86p14vocvzpxN6aV8CVSZbmITHEUA-NzLq_dL8zko1hJ9u7IVYYCPibiKi_Z9jfxqcV2vyQMfs7EvcHdp5Kd5S1BaoHMM1h_MnEI9T3-vG-MhDDlfpFuP5l7gD14RYHs-a21KIzuBaozzjUw" alt="Szalagavató és Iskolai Bál">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtUDfsAVaJdEW7DqNeDI_fQZvF6TnHOunV2m4EBqlzU5n4pcu2wzbxg2hL2ViTlFnBXHbs6CM0NQq7XCgrqNr5XZcPzLsJTbCniH-mct86p14vocvzpxN6aV8CVSZbmITHEUA-NzLq_dL8zko1hJ9u7IVYYCPibiKi_Z9jfxqcV2vyQMfs7EvcHdp5Kd5S1BaoHMM1h_MnEI9T3-vG-MhDDlfpFuP5l7gD14RYHs-a21KIzuBaozzjUw" alt="Szalagavató és iskolai bál">
             </div>
 
             <div class="news-card-body">
-                <h3 class="news-card-title">Szalagavató és Iskolai Bál: Jelentkezés elindult!</h3>
+                <h3 class="news-card-title">Szalagavató és iskolai bál: a jelentkezés elindult!</h3>
                 <p class="news-card-text">
                     Nagy örömmel jelentjük be, hogy az idei bálunk előkészületei gőzerővel folynak. Várunk minden kedves szülőt, pedagógust és diákot egy felejthetetlen közösségi estére a városi sportcsarnokban.
                 </p>
@@ -112,7 +112,7 @@ include 'includes/sidebar.php';
                     <span class="material-symbols-outlined">science</span>
                 </div>
                 <div>
-                    <div class="news-card-author">Természettudományi Munkaközösség</div>
+                    <div class="news-card-author">Természettudományi munkaközösség</div>
                     <div class="news-card-meta">Tegnap • Projektmunka</div>
                 </div>
             </div>
@@ -122,14 +122,14 @@ include 'includes/sidebar.php';
             </div>
 
             <div class="news-card-body">
-                <h3 class="news-card-title">Megújuló energiaforrások a 6.b osztályban</h3>
+                <h3 class="news-card-title">Megújuló energiaforrások a 6. b osztályban</h3>
                 <p class="news-card-text">
-                    A 6.b osztályos tanulóink egy különleges természettudományos projekt keretében vizsgálták a nap- és szélenergia gyakorlati hasznosítását, valamint működő maketteket építettek.
+                    A 6. b osztályos tanulóink egy különleges természettudományos projekt keretében vizsgálták a nap- és szélenergia gyakorlati hasznosítását, valamint működő maketteket építettek.
                 </p>
 
                 <div class="news-card-extra">
                     <p class="news-card-text">
-                        A diákok kis csoportokban dolgoztak, és saját készítésű mini szélturbinákat, valamint napkollektor modelleket mutattak be a többi osztálynak a természettudományi laboratóriumban. Gratulálunk a felkészítő tanároknak és az ügyes diákoknak!
+                        A diákok kis csoportokban dolgoztak, és saját készítésű mini szélturbinákat, valamint napkollektor-modelleket mutattak be a többi osztálynak a természettudományi laboratóriumban. Gratulálunk a felkészítő tanároknak és az ügyes diákoknak!
                     </p>
                 </div>
 
@@ -148,7 +148,7 @@ include 'includes/sidebar.php';
             </div>
             <div class="news-card-doc-info">
                 <h3 class="news-card-doc-title">Tanév rendje és fontos időpontok</h3>
-                <p class="news-card-doc-meta">2024/2025-ös tanév • PDF dokumentum (1.2 MB)</p>
+                <p class="news-card-doc-meta">2026/2027-es tanév • PDF-dokumentum (1,2 MB)</p>
             </div>
             <a href="tudastar/tanev-rendje.php" class="btn-tactile btn-tertiary">
                 <span class="material-symbols-outlined">download</span>
@@ -162,10 +162,10 @@ include 'includes/sidebar.php';
                 <span class="material-symbols-outlined">psychology</span>
             </div>
             <div class="question-content">
-                <h4>Hét kérdése! 💡</h4>
+                <h4>A hét kérdése!</h4>
                 <p>Mi volt a legemlékezetesebb élményed ezen a héten az iskolában?</p>
             </div>
-            <button type="button" class="btn-tactile btn-outline" onclick="alert('Köszönjük a válaszodat! A válaszokat az iskolagyűlésen összesítjük.');">
+            <button type="button" class="btn-tactile btn-outline js-info-modal-trigger" data-modal-title="A hét kérdése" data-modal-message="Köszönjük a válaszodat! A beérkezett válaszokat az iskolagyűlésen összesítjük.">
                 <span>Megosztom!</span>
             </button>
         </div>

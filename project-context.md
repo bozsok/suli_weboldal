@@ -16,6 +16,8 @@
   * **Tilos az `!important` használata!**
   * **Tilos az inline CSS (`style="..."`) használata** a HTML/PHP sablonokban és a JS-ben (minden vizuális állapot külső CSS-osztályokkal és CSS-változókkal kezelendő).
   * **Tilos a hover méretnövekedés (`scale`) és Y irányú elmozdulás (`translateY`)** a kapszulákon, kártyákon, képeken és gombokon; helyette tiszta, jól látható szín- és keretváltást használunk.
+  * **Tilos a böngészős `alert()`, `confirm()` és `prompt()` ablakok használata** – minden értesítéshez, megerősítéshez és bekéréshez kizárólag a projekt saját `.modal-overlay` ablakait használjuk.
+  * **Magyar helyesírás:** Minden felületi szöveg és dokumentáció az MTA 12. kiadása (AkH. 12.) szerint készül.
   * Tilos fejből kódolni: forrás- és célfájlok friss beolvasása kötelező minden átültetés előtt.
   * Helyi futtató port: `3000` (`node server.js` vagy `php -S localhost:3000`).
   * Éles futtató környezet: Linux alapú PHP szerver.
@@ -25,7 +27,7 @@
 
 ## 3. Vizuális Arculat & Design Rendszer
 * **Stílus:** *Petőfi Scholastic Tactile* (enyhén plasztikus, barátságos iskolai hangulat, kerekített kapszulák, 3D hatású nyomógombok, "sticker" jellegű kártyák).
-* **Tipográfia:** Kizárólag `Quicksand` betűkészlet (Google Fonts) és `Material Symbols Outlined` ikonok.
+* **Tipográfia:** Helyben tárolt variábilis `Quicksand` (`400–700`, `assets/fonts/`) alapbetűtípus és `Material Symbols Outlined` ikonok (a WYSIWYG hírszerkesztőben opcionálisan `Roboto`, `Merriweather`, `Caveat` és `JetBrains Mono` is választható).
 * **Főbb színek (Material 3 Tokenek):**
   * **Elsődleges (Primary Gold):** `#705d00` / `#ffd93d` / konténerek: `#fce17e`
   * **Másodlagos (Secondary Blue):** `#016398` / `#75bffe`
@@ -61,5 +63,5 @@
 5. **Galéria (`galeria/`):**
    * Évfolyam / tanév választó kártyák és részletes albumok.
 6. **Adminisztrációs felület (`admin/`):**
-   * Irányítópult és sablonalapú hírkezelő.
+   * Irányítópult és 3 oszlopos, élő sablonkártyás WYSIWYG hírkezelő (A–E sablonok, 6 kártyaszín, rugalmas képmagasság, borítóképhez és részletes tartalom alá csatolható PDF-ek az `assets/docs/<tanév>/` mappába, nem mentett módosítások védelme piszkozat-mentéssel, valódi méretű előnézet).
 

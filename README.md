@@ -36,7 +36,7 @@ A honlap célja egy barátságos, modern, akadálymentes és családbarát digit
 4. **Tudástár**
    * *Tanév rendje:* Tanítási szünetek, témahetek, vizsgaidőszakok és szülői értekezletek áttekintése.
    * *Letöltések:* Házirend, pedagógiai program, kérvények, igazolások és nyomtatványok tárháza.
-   * *Tantárgyak & Szakkörök:* Tanórán kívüli foglalkozások és tehetséggondozás.
+   * *Tantárgyak és szakkörök:* Tanórán kívüli foglalkozások és tehetséggondozás.
 
 5. **Galéria**
    * Tanévenként rendezett fotóalbumok az iskolai ünnepekről, kirándulásokról és sportnapokról.
@@ -49,9 +49,9 @@ A honlap célja egy barátságos, modern, akadálymentes és családbarát digit
 ## Intézményi kapcsolat
 
 * **Intézmény:** Nagykőrösi Petőfi Sándor Általános Iskola
-* **Cím:** 2750 Nagykőrös, Hősök tere 1.
-* **Telefon:** +36-53/350-058
-* **E-mail:** titkarsag@petofi-nagykoros.hu
+* **Cím:** 2750 Nagykőrös, Vadas utca 4.
+* **Telefon:** +36 30 752-3046
+* **E-mail:** petofisandor.nagykoros@cegleditk.hu
 * **Hivatalos Facebook:** facebook.com
 
 ---

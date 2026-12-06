@@ -3,7 +3,7 @@
  * Adminisztrációs Irányítópult (admin/index.php)
  * Nagykőrösi Petőfi Sándor Általános Iskola
  */
-$page_title = 'Admin irányítópult – Petőfi Sándor Általános Iskola';
+$page_title = 'Adminisztrációs irányítópult – Petőfi Sándor Általános Iskola';
 $base_url = '../';
 $breadcrumb_current = '';
 
@@ -14,7 +14,7 @@ include '../includes/admin-header.php';
     <section class="admin-hero">
         <div class="admin-welcome-pill">
             <span class="material-symbols-outlined">waving_hand</span>
-            <span>Üdvözlünk az adminisztrációs felületen</span>
+            <span>Üdvözlünk az adminisztrációs felületen!</span>
         </div>
         <h1 class="admin-hero-title">Mit szeretnél létrehozni vagy módosítani?</h1>
         <p class="admin-hero-desc">

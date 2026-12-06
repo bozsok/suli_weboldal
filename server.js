@@ -10,7 +10,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 3000;
+const PORT = 3001;
 const ROOT_DIR = __dirname;
 
 const MIME_TYPES = {
@@ -28,7 +28,8 @@ const MIME_TYPES = {
     '.ico': 'image/x-icon',
     '.woff2': 'font/woff2',
     '.woff': 'font/woff',
-    '.ttf': 'font/ttf'
+    '.ttf': 'font/ttf',
+    '.pdf': 'application/pdf'
 };
 
 /**
@@ -154,17 +155,30 @@ function handleNewsApi(req, res, reqUrlObj) {
         fs.writeFileSync(newsFile, '[]', 'utf-8');
     }
 
+    const sortNewsByDateDesc = (list) => {
+        return [...list].sort((a, b) => {
+            const dateA = a.publishDate || '';
+            const dateB = b.publishDate || '';
+            if (dateA !== dateB) return dateB.localeCompare(dateA);
+            const createdA = a.createdAt || '';
+            const createdB = b.createdAt || '';
+            return createdB.localeCompare(createdA);
+        });
+    };
+
     const readList = () => {
         try {
             const parsed = JSON.parse(fs.readFileSync(newsFile, 'utf-8'));
-            return Array.isArray(parsed) ? parsed : [];
+            return Array.isArray(parsed) ? sortNewsByDateDesc(parsed) : [];
         } catch {
             return [];
         }
     };
 
     const writeList = (list) => {
-        fs.writeFileSync(newsFile, JSON.stringify(list, null, 4), 'utf-8');
+        const sorted = sortNewsByDateDesc(list);
+        fs.writeFileSync(newsFile, JSON.stringify(sorted, null, 4), 'utf-8');
+        return sorted;
     };
 
     const saveBase64Image = (dataUrl) => {
@@ -184,6 +198,24 @@ function handleNewsApi(req, res, reqUrlObj) {
         const filename = `${stamp}_${rand}.${ext}`;
         fs.writeFileSync(path.join(uploadDir, filename), buffer);
         return `assets/images/uploads/${requestedYear}/${filename}`;
+    };
+
+    const saveBase64Pdf = (dataUrl) => {
+        const match = /^data:application\/pdf;base64,(.+)$/.exec(dataUrl);
+        if (!match) return null;
+        const buffer = Buffer.from(match[1], 'base64');
+        if (buffer.length > 15 * 1024 * 1024) return null;
+
+        const uploadDir = path.join(ROOT_DIR, 'assets', 'docs', requestedYear);
+        if (!fs.existsSync(uploadDir)) {
+            fs.mkdirSync(uploadDir, { recursive: true });
+        }
+
+        const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+        const rand = Math.random().toString(16).slice(2, 10);
+        const filename = `doc_${stamp}_${rand}.pdf`;
+        fs.writeFileSync(path.join(uploadDir, filename), buffer);
+        return `assets/docs/${requestedYear}/${filename}`;
     };
 
     if (req.method === 'GET') {
@@ -239,18 +271,28 @@ function handleNewsApi(req, res, reqUrlObj) {
             }
 
             const itemData = payload.item || {};
-            const title = (itemData.title || '').trim();
+            const status = itemData.status === 'pending' ? 'pending' : 'published';
+            let title = (itemData.title || '').trim();
             const summary = (itemData.summary || '').trim();
-            if (!title || !summary) {
+            if (status === 'published' && (!title || !summary)) {
                 res.writeHead(422, { 'Content-Type': 'application/json; charset=utf-8' });
-                res.end(JSON.stringify({ error: 'A hír címe és rövid bevezetője kötelező.' }));
+                res.end(JSON.stringify({ error: 'Közzétételhez a hír címe és rövid bevezetője kötelező.' }));
                 return;
+            }
+            if (!title) {
+                title = 'Névtelen piszkozat';
             }
 
             let imageValue = (itemData.image || '').trim();
             if (imageValue.startsWith('data:image/')) {
                 const savedPath = saveBase64Image(imageValue);
                 if (savedPath) imageValue = savedPath;
+            }
+
+            let imageLinkValue = (itemData.imageLink || '').trim();
+            if (imageLinkValue.startsWith('data:application/pdf;base64,')) {
+                const savedPdf = saveBase64Pdf(imageLinkValue);
+                imageLinkValue = savedPdf || '';
             }
 
             const gallery = [];
@@ -267,8 +309,29 @@ function handleNewsApi(req, res, reqUrlObj) {
                 }
             }
 
+            const attachments = [];
+            if (Array.isArray(itemData.attachments)) {
+                for (const att of itemData.attachments) {
+                    if (!att || typeof att !== 'object') continue;
+                    const attLabel = String(att.label || '').trim();
+                    let attUrl = String(att.url || '').trim();
+                    if (!attLabel || !attUrl) continue;
+                    if (attUrl.startsWith('data:application/pdf;base64,')) {
+                        const savedPdf = saveBase64Pdf(attUrl);
+                        if (!savedPdf) continue;
+                        attUrl = savedPdf;
+                    }
+                    attachments.push({
+                        label: attLabel,
+                        url: attUrl,
+                        mode: att.mode === 'download' ? 'download' : 'open',
+                        isPdf: Boolean(att.isPdf ?? attUrl.toLowerCase().endsWith('.pdf'))
+                    });
+                }
+            }
+
             const allowedTemplates = ['A', 'B', 'C', 'D', 'E'];
-            const allowedAccents = ['primary', 'secondary', 'tertiary'];
+            const allowedAccents = ['primary', 'secondary', 'tertiary', 'alert', 'warning', 'creative'];
             const nowIso = new Date().toISOString();
 
             const record = {
@@ -276,15 +339,17 @@ function handleNewsApi(req, res, reqUrlObj) {
                 template: allowedTemplates.includes(itemData.template) ? itemData.template : 'A',
                 title,
                 author: (itemData.author || 'Iskolavezetőség').trim(),
-                category: (itemData.category || 'Iskolai Esemény').trim(),
+                category: (itemData.category || 'Iskolai esemény').trim(),
                 avatarIcon: (itemData.avatarIcon || 'school').trim(),
                 accent: allowedAccents.includes(itemData.accent) ? itemData.accent : 'primary',
                 image: imageValue,
+                imageLink: imageLinkValue,
                 gallery,
+                attachments,
                 summary,
                 details: (itemData.details || '').trim(),
                 publishDate: (itemData.publishDate || nowIso.slice(0, 10)).trim(),
-                status: itemData.status === 'pending' ? 'pending' : 'published',
+                status,
                 createdAt: itemData.createdAt || nowIso
             };
 
@@ -295,9 +360,9 @@ function handleNewsApi(req, res, reqUrlObj) {
                 list.unshift(record);
             }
 
-            writeList(list);
+            const sorted = writeList(list);
             res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-            res.end(JSON.stringify({ ok: true, item: record, news: list }));
+            res.end(JSON.stringify({ ok: true, item: record, news: sorted }));
         });
         return;
     }

@@ -7,7 +7,7 @@ if (!isset($base_url)) {
     $base_url = '';
 }
 if (!isset($page_title)) {
-    $page_title = 'Petőfi Sándor Általános Iskola - Nagykőrös';
+    $page_title = 'Petőfi Sándor Általános Iskola – Nagykőrös';
 }
 ?>
 <!DOCTYPE html>
@@ -24,7 +24,7 @@ if (!isset($page_title)) {
     <!-- Kiegészítő Google Betűtípusok & Material Ikonok -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=fallback" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=fallback" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
     <!-- Külső Tiszta CSS Architektúra (Nincs Tailwind CDN, nincs előfordítás) -->
@@ -48,7 +48,7 @@ if (!isset($page_title)) {
                         <span class="material-symbols-outlined icon-filled">sentiment_satisfied</span>
                     </div>
                 </div>
-                <h1 class="brand-title">Petőfi Sándor <span class="brand-title-accent">Iskola</span></h1>
+                <h1 class="brand-title">Nagykőrösi Petőfi Sándor <span class="brand-title-accent">Általános Iskola</span></h1>
             </a>
 
             <!-- Keresőmező és Jobb oldali Funkciók -->
@@ -62,7 +62,7 @@ if (!isset($page_title)) {
 
                 <div class="header-actions">
                     <!-- Sötét / Világos Mód Kapcsoló -->
-                    <button type="button" class="theme-toggle-btn" id="theme-toggle" title="Téma váltása (Sötét / Világos)">
+                    <button type="button" class="theme-toggle-btn" id="theme-toggle" title="Téma váltása (sötét/világos)">
                         <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
                     </button>
 
@@ -92,7 +92,7 @@ if (!isset($page_title)) {
                 <span class="material-symbols-outlined public-admin-sep">chevron_right</span>
                 <a href="<?php echo $base_url; ?>admin/index.php" class="public-admin-crumb-link">
                     <span class="material-symbols-outlined">dashboard</span>
-                    <span>Admin irányítópult</span>
+                    <span>Adminisztrációs irányítópult</span>
                 </a>
                 <span class="material-symbols-outlined public-admin-sep">chevron_right</span>
                 <a href="<?php echo $base_url; ?>admin/fooldal.php" class="public-admin-crumb-link">

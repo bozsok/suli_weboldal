@@ -13,7 +13,7 @@
     background-color: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 4px solid var(--color-primary-container);
+    border-bottom: 3px solid var(--color-primary-container);
     z-index: 100;
     transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -166,21 +166,23 @@ body.has-admin-bar {
 .header-brand {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: 12px;
     text-decoration: none;
+    min-width: 0;
 }
 
 .brand-badge {
     position: relative;
-    width: 56px;
-    height: 56px;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
     background-color: var(--color-primary-container);
     border: 2px solid rgba(112, 93, 0, 0.2);
-    border-radius: var(--radius-md);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: var(--font-size-headline-md);
+    font-size: 20px;
     font-weight: 700;
     color: var(--color-primary);
     transform: rotate(3deg);
@@ -189,15 +191,15 @@ body.has-admin-bar {
 }
 
 .brand-badge:hover {
-    transform: rotate(0deg) scale(1.05);
+    transform: rotate(0deg);
 }
 
 .brand-smiley {
     position: absolute;
-    top: -10px;
-    right: -10px;
-    width: 30px;
-    height: 30px;
+    top: -6px;
+    right: -6px;
+    width: 22px;
+    height: 22px;
     background-color: #ffd93d;
     border-radius: var(--radius-full);
     display: flex;
@@ -208,22 +210,22 @@ body.has-admin-bar {
 }
 
 .brand-smiley .material-symbols-outlined {
-    font-size: 20px;
+    font-size: 15px;
     color: #ffffff;
 }
 
 @keyframes bounce {
     0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-8px); }
-    60% { transform: translateY(-4px); }
+    40% { transform: translateY(-6px); }
+    60% { transform: translateY(-3px); }
 }
 
 .brand-title {
-    font-size: var(--font-size-headline-md);
+    font-size: clamp(16px, 1.45vw, 20px);
     font-weight: 700;
     color: var(--color-primary);
     letter-spacing: -0.01em;
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
 .brand-title .brand-title-accent {
@@ -236,14 +238,14 @@ body.has-admin-bar {
     align-items: center;
     justify-content: flex-end;
     flex-grow: 1;
-    max-width: 600px;
-    gap: var(--space-md);
+    max-width: 520px;
+    gap: 12px;
 }
 
 .header-search {
     position: relative;
     width: 100%;
-    max-width: 400px;
+    max-width: 320px;
 }
 
 .header-search-input {
@@ -251,8 +253,8 @@ body.has-admin-bar {
     background-color: var(--color-surface-container-high);
     border: 2px solid transparent;
     border-radius: var(--radius-full);
-    padding: 12px 56px 12px 24px;
-    font-size: var(--font-size-body-md);
+    padding: 7px 42px 7px 16px;
+    font-size: 14px;
     color: var(--color-on-surface);
     transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
@@ -264,57 +266,75 @@ body.has-admin-bar {
 
 .header-search-btn {
     position: absolute;
-    right: 6px;
+    right: 5px;
     top: 50%;
     transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
     border-radius: var(--radius-full);
     background-color: var(--color-primary-container);
     color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.header-search-btn .material-symbols-outlined {
+    font-size: 18px;
 }
 
 .header-search-btn:hover {
-    transform: translateY(-50%) scale(1.08);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
 }
 
 /* Fejléc jobb oldali akciógombok */
 .header-actions {
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
+    gap: 8px;
 }
 
 .theme-toggle-btn {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: var(--radius-full);
     background-color: var(--color-surface-container-high);
     color: var(--color-on-surface);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.theme-toggle-btn .material-symbols-outlined {
+    font-size: 20px;
 }
 
 .theme-toggle-btn:hover {
     background-color: var(--color-primary-container);
     color: var(--color-primary);
-    transform: scale(1.05);
 }
 
-.header-login-btn {
-    padding: 10px 22px;
+.header-actions .btn-tactile.header-login-btn,
+.header-actions .btn-tactile.admin-nav-btn {
+    padding: 7px 16px;
+    font-size: 14px;
+    line-height: 1.2;
+    min-height: 38px;
+    box-shadow: 0 3px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+.header-actions .btn-tactile.header-login-btn .material-symbols-outlined,
+.header-actions .btn-tactile.admin-nav-btn .material-symbols-outlined {
+    font-size: 18px;
 }
 
 .mobile-menu-btn {
     display: none;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: var(--radius-md);
     background-color: var(--color-surface-container);
     color: var(--color-on-surface);
@@ -584,6 +604,13 @@ body.has-admin-bar {
     .app-quick-sidebar {
         width: 272px;
     }
+    .sidebar-contact-card {
+        padding: 18px 16px;
+    }
+    .sidebar-contact-info {
+        font-size: 13px;
+        white-space: nowrap;
+    }
 }
 
 @media (max-width: 1180px) {
@@ -648,27 +675,27 @@ body.has-admin-bar {
 
 @media (max-width: 640px) {
     :root {
-        --header-height: 76px;
+        --header-height: 60px;
     }
     .header-brand {
-        gap: 12px;
+        gap: 10px;
     }
     .brand-badge {
-        width: 44px;
-        height: 44px;
-        font-size: 20px;
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
     }
     .brand-smiley {
-        width: 24px;
-        height: 24px;
-        top: -8px;
-        right: -8px;
+        width: 19px;
+        height: 19px;
+        top: -5px;
+        right: -5px;
     }
     .brand-smiley .material-symbols-outlined {
-        font-size: 16px;
+        font-size: 13px;
     }
     .brand-title {
-        font-size: 18px;
+        font-size: 15px;
     }
     .app-quick-sidebar {
         grid-template-columns: 1fr;

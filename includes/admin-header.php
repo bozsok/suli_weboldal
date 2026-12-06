@@ -27,7 +27,7 @@ if (!isset($breadcrumb_current)) {
     <!-- Kiegészítő Google Betűtípusok & Material Ikonok -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=fallback" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=fallback" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
     <!-- Külső Tiszta CSS Architektúra -->
@@ -54,14 +54,14 @@ if (!isset($breadcrumb_current)) {
             </a>
 
             <div class="header-actions">
-                <button type="button" class="theme-toggle-btn" id="theme-toggle" title="Téma váltása (Sötét / Világos)">
+                <button type="button" class="theme-toggle-btn" id="theme-toggle" title="Téma váltása (sötét/világos)">
                     <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
                 </button>
 
-                <a href="<?php echo $base_url; ?>admin/login.php" class="btn-tactile btn-primary admin-nav-btn js-admin-logout" data-redirect="<?php echo $base_url; ?>admin/login.php">
+                <button type="button" class="btn-tactile btn-primary admin-nav-btn js-admin-logout" data-redirect="<?php echo $base_url; ?>index.php">
                     <span class="material-symbols-outlined">logout</span>
                     <span>Kijelentkezés</span>
-                </a>
+                </button>
             </div>
         </div>
     </header>
@@ -74,7 +74,7 @@ if (!isset($breadcrumb_current)) {
             </a>
             <span class="material-symbols-outlined admin-breadcrumb-sep">chevron_right</span>
             <a href="<?php echo $base_url; ?>admin/index.php" class="admin-breadcrumb-link">
-                <span>Admin irányítópult</span>
+                <span>Adminisztrációs irányítópult</span>
             </a>
             <?php if (!empty($breadcrumb_current)): ?>
             <span class="material-symbols-outlined admin-breadcrumb-sep">chevron_right</span>

@@ -37,16 +37,31 @@ if (!file_exists($newsFile)) {
     file_put_contents($newsFile, json_encode([], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }
 
+function sortNewsByDateDesc(array $list): array {
+    usort($list, function ($a, $b) {
+        $dateA = $a['publishDate'] ?? '';
+        $dateB = $b['publishDate'] ?? '';
+        if ($dateA !== $dateB) {
+            return strcmp($dateB, $dateA);
+        }
+        $createdA = $a['createdAt'] ?? '';
+        $createdB = $b['createdAt'] ?? '';
+        return strcmp($createdB, $createdA);
+    });
+    return array_values($list);
+}
+
 function readNewsList(string $path): array {
     $raw = file_get_contents($path);
     $data = json_decode($raw, true);
-    return is_array($data) ? $data : [];
+    return is_array($data) ? sortNewsByDateDesc($data) : [];
 }
 
 function saveNewsList(string $path, array $list): bool {
+    $sorted = sortNewsByDateDesc($list);
     return file_put_contents(
         $path,
-        json_encode(array_values($list), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+        json_encode($sorted, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
     ) !== false;
 }
 
@@ -72,6 +87,29 @@ function saveBase64Image(string $dataUrl, string $rootDir, string $year): ?strin
     }
 
     return 'assets/images/uploads/' . $year . '/' . $filename;
+}
+
+function saveBase64Pdf(string $dataUrl, string $rootDir, string $year): ?string {
+    if (!preg_match('/^data:application\/pdf;base64,(.+)$/', $dataUrl, $matches)) {
+        return null;
+    }
+    $binary = base64_decode($matches[1]);
+    if ($binary === false || strlen($binary) > 15 * 1024 * 1024) {
+        return null;
+    }
+
+    $uploadDir = $rootDir . '/assets/docs/' . $year;
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0755, true);
+    }
+
+    $filename = 'doc_' . date('Y-m-d_His') . '_' . bin2hex(random_bytes(4)) . '.pdf';
+    $fullPath = $uploadDir . '/' . $filename;
+    if (file_put_contents($fullPath, $binary) === false) {
+        return null;
+    }
+
+    return 'assets/docs/' . $year . '/' . $filename;
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -121,12 +159,17 @@ if ($method === 'POST') {
 
     // Létrehozás vagy szerkesztés
     $itemData = $payload['item'] ?? [];
+    $status = ($itemData['status'] ?? 'published') === 'pending' ? 'pending' : 'published';
     $title = trim($itemData['title'] ?? '');
     $summary = trim($itemData['summary'] ?? '');
-    if ($title === '' || $summary === '') {
+
+    if ($status === 'published' && ($title === '' || $summary === '')) {
         http_response_code(422);
-        echo json_encode(['error' => 'A hír címe és rövid bevezetője kötelező.'], JSON_UNESCAPED_UNICODE);
+        echo json_encode(['error' => 'Közzétételhez a hír címe és rövid bevezetője kötelező.'], JSON_UNESCAPED_UNICODE);
         exit;
+    }
+    if ($title === '') {
+        $title = 'Névtelen piszkozat';
     }
 
     $imageValue = trim($itemData['image'] ?? '');
@@ -134,6 +177,16 @@ if ($method === 'POST') {
         $savedPath = saveBase64Image($imageValue, $rootDir, $requestedYear);
         if ($savedPath !== null) {
             $imageValue = $savedPath;
+        }
+    }
+
+    $imageLinkValue = trim($itemData['imageLink'] ?? '');
+    if (str_starts_with($imageLinkValue, 'data:application/pdf;base64,')) {
+        $savedPdf = saveBase64Pdf($imageLinkValue, $rootDir, $requestedYear);
+        if ($savedPdf !== null) {
+            $imageLinkValue = $savedPdf;
+        } else {
+            $imageLinkValue = '';
         }
     }
 
@@ -154,10 +207,34 @@ if ($method === 'POST') {
         }
     }
 
+    $rawAttachments = $itemData['attachments'] ?? [];
+    $attachments = [];
+    if (is_array($rawAttachments)) {
+        foreach ($rawAttachments as $att) {
+            if (!is_array($att)) continue;
+            $attLabel = trim((string)($att['label'] ?? ''));
+            $attUrl = trim((string)($att['url'] ?? ''));
+            if ($attLabel === '' || $attUrl === '') continue;
+            if (str_starts_with($attUrl, 'data:application/pdf;base64,')) {
+                $savedPdf = saveBase64Pdf($attUrl, $rootDir, $requestedYear);
+                if ($savedPdf === null) continue;
+                $attUrl = $savedPdf;
+            }
+            $attMode = ($att['mode'] ?? 'open') === 'download' ? 'download' : 'open';
+            $isPdf = (bool)($att['isPdf'] ?? str_ends_with(strtolower($attUrl), '.pdf'));
+            $attachments[] = [
+                'label' => $attLabel,
+                'url' => $attUrl,
+                'mode' => $attMode,
+                'isPdf' => $isPdf
+            ];
+        }
+    }
+
     $allowedTemplates = ['A', 'B', 'C', 'D', 'E'];
     $template = in_array($itemData['template'] ?? 'A', $allowedTemplates, true) ? $itemData['template'] : 'A';
 
-    $allowedAccents = ['primary', 'secondary', 'tertiary'];
+    $allowedAccents = ['primary', 'secondary', 'tertiary', 'alert', 'warning', 'creative'];
     $accent = in_array($itemData['accent'] ?? 'primary', $allowedAccents, true) ? $itemData['accent'] : 'primary';
 
     $id = trim($itemData['id'] ?? '');
@@ -166,15 +243,17 @@ if ($method === 'POST') {
         'template' => $template,
         'title' => $title,
         'author' => trim($itemData['author'] ?? 'Iskolavezetőség'),
-        'category' => trim($itemData['category'] ?? 'Iskolai Esemény'),
+        'category' => trim($itemData['category'] ?? 'Iskolai esemény'),
         'avatarIcon' => trim($itemData['avatarIcon'] ?? 'school'),
         'accent' => $accent,
         'image' => $imageValue,
+        'imageLink' => $imageLinkValue,
         'gallery' => $gallery,
+        'attachments' => $attachments,
         'summary' => $summary,
         'details' => trim($itemData['details'] ?? ''),
         'publishDate' => trim($itemData['publishDate'] ?? date('Y-m-d')),
-        'status' => ($itemData['status'] ?? 'published') === 'pending' ? 'pending' : 'published',
+        'status' => $status,
         'createdAt' => $itemData['createdAt'] ?? date('c')
     ];
 
@@ -193,7 +272,7 @@ if ($method === 'POST') {
     }
 
     saveNewsList($newsFile, $list);
-    echo json_encode(['ok' => true, 'item' => $record, 'news' => array_values($list)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    echo json_encode(['ok' => true, 'item' => $record, 'news' => sortNewsByDateDesc($list)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
 
